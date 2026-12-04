@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ff7a00">
+<meta name="theme-color" content="#232529">
 <title>ROZA Küche</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,11 +19,11 @@
  --c-app:#ff7a00;--c-wa:#1d9b54;--c-tel:#2457c5;--c-lief:#f27a00;
  --sh:0 1px 2px rgba(80,40,0,.05),0 4px 14px rgba(80,40,0,.06)}
 :root[data-theme=dark]{color-scheme:dark;
- --bg:#17120e;--surface:#211a15;--sunk:#2a221c;--line:#382d25;--line2:#4a3d33;--ink:#f8efe6;--mute:#c0ad9d;--faint:#85776b;
- --brand:#ff8a1a;--brand2:#ff7a00;--brandbg:#3d2611;--gold:#ffc21a;
- --side:#211a15;--side2:#2f261f;--sideink:#f8efe6;--sidemute:#c0ad9d;--navact:#ff7a00;--navactink:#fff;
- --ok:#45c27f;--okbg:#17291e;--warn:#ffc21a;--warnhd:#ffc21a;--warnbg:#3a2e0e;--late:#f25a4f;--latebg:#3d1a17;--blue:#7aa6f5;--bluebg:#18233a;
- --c-app:#ff8a1a;--c-wa:#2fb565;--c-tel:#3f74e0;--c-lief:#f27a00;--sh:none}
+ --bg:#2c2e33;--surface:#373a40;--sunk:#32353a;--line:#43464d;--line2:#52565e;--ink:#f2f3f5;--mute:#b5b9c0;--faint:#878b93;
+ --brand:#ff7a00;--brand2:#ff8d26;--brandbg:rgba(255,122,0,.16);--gold:#ffc21a;
+ --side:#232529;--side2:#2f3236;--sideink:#f2f3f5;--sidemute:#a8acb3;--navact:rgba(255,122,0,.15);--navactink:#ff9a40;
+ --ok:#43c482;--okbg:rgba(67,196,130,.15);--warn:#ffc21a;--warnhd:#ffc21a;--warnbg:rgba(255,194,26,.14);--late:#f25d52;--latebg:rgba(242,93,82,.15);--blue:#86adf5;--bluebg:rgba(134,173,245,.15);
+ --c-app:#ff7a00;--c-wa:#25a35c;--c-tel:#3f74e0;--c-lief:#f27a00;--sh:0 1px 2px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.14)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 [hidden]{display:none!important}
@@ -301,10 +301,20 @@ table{width:100%;border-collapse:collapse}
 .toasts{position:fixed;right:20px;bottom:20px;z-index:60;display:grid;gap:8px;width:min(380px,calc(100% - 32px))}
 .toast{background:#1c1b1a;color:#f1efea;border-radius:8px;padding:12px 14px;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .bnav{display:none}
-[data-theme=dark] .toast{background:#2a2b30;border:1px solid var(--line2)}
+[data-theme=dark] .toast{background:#4a4e56;border:1px solid var(--line2)}
 [data-theme=dark] .side{border-right:1px solid var(--line)}
 [data-theme=dark] .sfoot{border-top-color:var(--line)}
 [data-theme=dark] .tg i{background:var(--line2)}
+[data-theme=dark] .tg[aria-pressed=true] i{background:#2f9e63}
+[data-theme=dark] .tg.busy[aria-pressed=true] i{background:#e0a800}
+[data-theme=dark] .b.ok{background:#2f9e63;border-color:#2f9e63}
+[data-theme=dark] .nav[aria-selected=true]{box-shadow:none}
+[data-theme=dark] .nav .bd.g{background:rgba(255,255,255,.12)}
+[data-theme=dark] .login{background:var(--bg)}
+[data-theme=dark] .lbox{border:1px solid var(--line)}
+[data-theme=dark] .sbrand img{box-shadow:none}
+[data-theme=dark] .top{background:var(--surface);border-bottom-color:var(--line)}
+[data-theme=dark] .bnav{background:var(--side)!important;border-top-color:var(--line)!important}
 [data-theme=dark] .tk{background:var(--surface)}
 
 @media (max-width:1280px){.sum .opt{display:none}}
@@ -762,10 +772,10 @@ $('app').addEventListener('click',e=>{
  if(e.target.closest('#test')){$('drop').hidden=true;simulate()}
  if(e.target.closest('#sim')){sim=!sim;LS.set('roza-dash-sim',sim?'1':'0');schedule();renderTop()}
  if(e.target.closest('#reset')){$('drop').hidden=true;seed(true);known=new Set(O.map(o=>o.id));open=null;render();toast('Demo-Daten zurückgesetzt.')}
- if(e.target.closest('#themeb')){const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';LS.set('roza-dash-theme4',d.dataset.theme);renderTop();if(view==='stats')renderStats()}
+ if(e.target.closest('#themeb')){const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';LS.set('roza-dash-theme5',d.dataset.theme);renderTop();if(view==='stats')renderStats()}
  if(e.target.closest('#logout')){SS.del('roza-dash-auth');location.reload()}
 });
-{const t=LS.get('roza-dash-theme4');if(t==='dark')document.documentElement.dataset.theme='dark'}
+{const t=LS.get('roza-dash-theme5');document.documentElement.dataset.theme=t==='light'?'light':'dark'}
 
 function start(){
  $('login').hidden=true;$('app').hidden=false;
