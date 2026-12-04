@@ -270,7 +270,36 @@ table{width:100%;border-collapse:collapse}
 .hb div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14.5px}
 .hb b{font-weight:600}
 .hb s{grid-column:1/-1;height:6px;border-radius:99px;background:var(--sunk);overflow:hidden;text-decoration:none}
-.hb s i{display:block;height:100%;background:var(--gold);border-radius:inherit}
+.hb s i{display:block;height:100%;background:var(--brand);border-radius:inherit}
+.kc .dl{display:flex;flex-wrap:wrap;gap:0 5px;align-items:baseline;font-size:13px;margin-top:4px;color:var(--mute);font-weight:600}
+.kc .dl span{font-weight:400;color:var(--faint);white-space:nowrap}
+.kc .dl.g{color:var(--ok)}.kc .dl.r{color:var(--late)}
+.demo{font-size:13px;color:var(--faint)}
+.g3{grid-template-columns:1fr 1fr}
+.heat{display:grid;grid-template-columns:26px repeat(12,1fr);gap:3px;align-items:center}
+.heat span{font-size:12px;color:var(--faint)}.heat .hx{text-align:left}
+.heat i{display:block;height:26px;border-radius:5px;background:color-mix(in srgb,var(--brand) calc(var(--a)*100%),var(--sunk))}
+.heat i:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.hleg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--faint)}
+.hleg s{width:90px;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--sunk),var(--brand))}
+.hleg b{margin-left:auto;font-weight:600;color:var(--ink);font-size:13.5px}
+.kl{display:grid;gap:12px}
+.kl div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kl div:last-child{border:0;padding:0}
+.kl span{color:var(--mute);font-size:14px}.kl b{font-size:20px;font-weight:800}
+.kl small{grid-column:1/-1;text-align:right;color:var(--faint);font-size:12.5px}
+.lo{display:grid}
+.lo div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.lo div:first-child{border-top:0}
+.lo b{font-weight:700;white-space:nowrap}
+.lo small{display:block;color:var(--faint);font-size:12.5px}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.pay div{background:var(--sunk);border-radius:12px;padding:10px 12px}
+.pay b{display:block;font-size:19px;font-weight:800}.pay span{font-size:13px;color:var(--mute)}
+.emp{color:var(--mute)}
+.tip{position:fixed;z-index:80;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+[data-theme=dark] .tip{background:#f2f3f5;color:#1d1f23}
+.chart .hit:hover path{filter:brightness(1.1)}
 .save{display:grid;gap:8px;font-size:14.5px}
 .save div{display:flex;justify-content:space-between;gap:10px}
 .save .tot{border-top:1px solid var(--line2);padding-top:10px;font-weight:600}
@@ -366,6 +395,9 @@ table{width:100%;border-collapse:collapse}
  .tbl th:nth-child(5),.tbl td:nth-child(5){display:none}
  .tbl table td,.tbl table th{padding:11px 10px}
  .kc b{font-size:23px}
+ .g3{grid-template-columns:1fr}
+ .heat{grid-template-columns:22px repeat(12,1fr);gap:2px}.heat i{height:22px;border-radius:4px}
+ .demo{width:100%}
  #sound{display:none}
  .top h1{font-size:17px}
  .chart text{font-size:20px}
@@ -456,7 +488,6 @@ const soldOut=()=>{try{const a=JSON.parse(LS.get('roza-soldout')||'[]');return A
 const setSold=a=>LS.set('roza-soldout',JSON.stringify(a));
 
 const CH={app:{l:'Eigener Shop',c:'var(--c-app)'},wa:{l:'WhatsApp',c:'var(--c-wa)'}};
-const com=o=>Math.round(o.total*(CH[o.src]?.com||0));
 const ST={neu:'Neu',zub:'In Zubereitung',weg:'Unterwegs',fertig:'Abgeschlossen',abgelehnt:'Abgelehnt'};
 const stLabel=o=>o.st==='weg'&&o.mode==='pick'?'Abholbereit':ST[o.st];
 const plat=o=>{const c=CH[o.src]||CH.app;return `<span class="plat" style="--c:${c.c}">${c.l}</span>`};
@@ -563,7 +594,7 @@ function renderKitchen(){
 function drawer(){
  const o=O.find(x=>x.id===open);
  if(!o){$('dr').innerHTML='';return}
- const del=o.mode==='del',c=com(o),e=etaPick[o.id]||baseEta(),t=tinfo(o);
+ const del=o.mode==='del',e=etaPick[o.id]||baseEta(),t=tinfo(o);
  const steps=[['Eingang',hm(o.t)],['Angenommen',o.acc?hm(o.acc):''],[del?'Unterwegs':'Abholbereit',o.ready?hm(o.ready):''],['Fertig',o.fin&&o.st==='fertig'?hm(o.fin):'']];
  const reached={neu:1,zub:2,weg:3,fertig:4,abgelehnt:1}[o.st];
  let acts='';
@@ -582,7 +613,7 @@ function drawer(){
    </div>
    ${o.note?`<div class="info warn">Hinweis vom Kunden: ${esc(o.note)}</div>`:''}
    <div class="box"><table class="itab"><tbody>${o.items.map(i=>`<tr><td class="q">${i.q}×</td><td>${esc(i.name)}${i.extra?`<small>${esc(i.extra)}</small>`:''}</td><td class="p">${eur(i.sum)}</td></tr>`).join('')}</tbody>
-    <tfoot>${o.fee?`<tr><td></td><td>Lieferkosten</td><td class="p">${eur(o.fee)}</td></tr>`:''}<tr class="tot"><td></td><td>Gesamt</td><td class="p">${eur(o.total)}</td></tr><tr><td></td><td>${payText(o)}</td><td></td></tr>${c?`<tr><td></td><td>Provision ${CH[o.src].l} (${CH[o.src].com*100} %)</td><td class="p neg">−${eur(c)}</td></tr><tr class="keep"><td></td><td>Bleibt bei ROZA</td><td class="p">${eur(o.total-c)}</td></tr>`:`<tr class="keep"><td></td><td>Keine Provision</td><td class="p">${eur(o.total)}</td></tr>`}</tfoot></table></div>
+    <tfoot>${o.fee?`<tr><td></td><td>Lieferkosten</td><td class="p">${eur(o.fee)}</td></tr>`:''}<tr class="tot"><td></td><td>Gesamt</td><td class="p">${eur(o.total)}</td></tr><tr><td></td><td>${payText(o)}</td><td></td></tr></tfoot></table></div>
    ${o.st==='neu'&&o.pay==='online'?`<div class="info">${eur(o.total)} sind beim Kunden reserviert. Abgebucht wird erst, wenn du annimmst.</div>`:''}
    ${o.waText?`<div class="box wa"><details><summary>Original-Nachricht aus WhatsApp</summary><pre>${esc(o.waText)}</pre></details></div>`:''}
   </div>
@@ -611,75 +642,111 @@ function renderMenu(){
  </div></div>`;
 }
 
-/* charts: plain SVG, gridlines with values, no decoration */
+/* ---------- Auswertung: demo history (stable, generated) + today's real orders ---------- */
+const FOOD=Object.values(MI).filter(i=>!['Extras','Getränke'].includes(i.cat)).map(i=>i.n);
+const DAY=864e5,WD=['So','Mo','Di','Mi','Do','Fr','Sa'],WDL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const HW=[[11,3],[12,9],[13,8],[14,4],[15,2],[16,2],[17,4],[18,8],[19,10],[20,8],[21,4],[22,1]];
+const pickW=(r,W)=>{let s=W.reduce((a,x)=>a+x[1],0)*r();for(const x of W){s-=x[1];if(s<=0)return x[0]}return W[0][0]};
+const FN=['Lena','Murat','Jonas','Selin','Tobias','Ayşe','Kevin','Marie','Emre','Lukas','Sophie','Deniz','Paul','Elif','Max','Hannah','Yusuf','Laura','Can','Julia','Ali','Anna','Leon','Mia'];
+const CUSTS=(()=>{const r=rng(4711),Z=STREETS.map(s=>s[1]);return Array.from({length:700},(_,i)=>({id:'c'+i,name:FN[Math.floor(r()*FN.length)]+' '+'ABDEFGHKLMNRSTWYZ'[Math.floor(r()*17)]+'.',zone:Z[Math.floor(r()*Z.length)]}))})();
+const ITEMW=[...FOOD.map(n=>[n,2]),...MAINS.map(n=>[n,7])];
+const HIST=(()=>{const out=[],d0=new Date();d0.setHours(0,0,0,0);
+ for(let d=63;d>=1;d--){const day=new Date(d0.getTime()-d*DAY),r=rng(Math.floor(day.getTime()/DAY)*7919+13),wd=day.getDay();
+  const n=Math.round([34,21,24,25,29,41,46][wd]*(1+(63-d)*.0035)*(.86+r()*.28));
+  for(let k=0;k<n;k++){const h=pickW(r,HW),t=day.getTime()+h*36e5+Math.floor(r()*60)*6e4,cu=CUSTS[Math.floor(CUSTS.length*Math.pow(r(),2.3))],items=[];
+   const m=1+(r()<.45?1:0)+(r()<.2?1:0);for(let i=0;i<m;i++){const nr=pickW(r,ITEMW),q=r()<.2?2:1;items.push([nr,q,MI[nr].price*q])}
+   if(r()<.55){const nr=SIDES[Math.floor(r()*SIDES.length)],q=1+(r()<.4?1:0);items.push([nr,q,MI[nr].price*q])}
+   const mode=r()<.63?'del':'pick',sub=items.reduce((a,x)=>a+x[2],0),fee=mode==='del'?300:0,src=r()<.27?'wa':'app',rej=r()<.03,prep=Math.round(14+r()*14+(h===12||h===19?5:0));
+   out.push({t,src,mode,total:sub+fee,items,pay:src==='wa'?(r()<.6?'bar':'karte'):pickW(r,[['online',5],['bar',3],['karte',2]]),zone:mode==='del'?cu.zone:'',cust:cu.id,name:cu.name,prep:rej?null:prep,late:!rej&&prep>30,rej})}}
+ return out})();
+const normO=o=>({t:o.t,src:o.src,mode:o.mode,total:o.total,items:o.items.map(i=>[+(i.name.match(/^\d+/)||[0])[0],i.q,i.sum]),pay:o.pay,zone:o.zone||'',cust:visits(o)>=2?CUSTS[[...o.name].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)%90].id:'p'+o.phone,name:o.name,prep:o.ready&&o.acc?Math.round((o.ready-o.acc)/6e4):null,late:!!(o.ready&&due(o)&&o.ready>due(o)),rej:o.st==='abgelehnt',open:o.st==='neu'});
+let sp=SS.get('roza-dash-sp')||'7';
+function statData(){const now=Date.now(),cut=new Date().setHours(0,0,0,0),todayL=today().map(normO),all=HIST.filter(o=>o.t<cut).concat(todayL);
+ if(sp==='1')return {A:todayL,B:HIST.filter(o=>o.t>=cut-7*DAY&&o.t<now-7*DAY),all,cmp:'zum gleichen Tag letzte Woche',lbl:'Heute'};
+ const n=+sp,s=now-n*DAY;return {A:all.filter(o=>o.t>=s),B:all.filter(o=>o.t>=s-n*DAY&&o.t<s),all,cmp:n===7?'zur Vorwoche':'zu den 30 Tagen davor',lbl:n===7?'Letzte 7 Tage':'Letzte 30 Tage',n}}
+const sum=(L,f)=>L.reduce((a,o)=>a+f(o),0);
+function delta(a,b,inv){if(!b)return '<small>&nbsp;</small>';const p=Math.round((a-b)/b*100),good=inv?p<=0:p>=0;
+ return `<small class="dl ${p===0?'':good?'g':'r'}">${p>0?'▲':p<0?'▼':'■'} ${p>0?'+':''}${p} % <span>${'$CMP'}</span></small>`}
+/* charts: plain SVG, one hue, recessive grid, hover tooltips via data-tip */
 function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(Math.max(v,1)))),f=v/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
-function lineChart(ok){
- if(!ok.length)return '<p style="color:var(--mute)">Noch keine Umsätze.</p>';
- const S=1800000,start=Math.floor(Math.min(...ok.map(o=>o.t))/S)*S,end=Math.ceil(Date.now()/S)*S,n=Math.max(2,Math.round((end-start)/S)+1),pts=[];
- let acc=0;const L=ok.slice().sort((a,b)=>a.t-b.t);let j=0;
- for(let i=0;i<n;i++){const t=start+i*S;while(j<L.length&&L[j].t<=t){acc+=L[j].total;j++}pts.push({t,v:acc})}
- pts[pts.length-1].v=ok.reduce((a,o)=>a+o.total,0);
- const W=700,H=240,pl=78,pr=24,pt=12,pb=28,max=niceMax(pts[pts.length-1].v/100)*100,x=i=>pl+(W-pl-pr)*i/(n-1),y=v=>pt+(H-pt-pb)*(1-v/max);
- const d=pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
- const ticks=[0,.25,.5,.75,1].map(f=>max*f);
- return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Umsatz im Tagesverlauf">
-  ${ticks.map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${eur0(v)}</text>`).join('')}
-  <path d="${d}L${x(n-1)},${y(0)}L${x(0)},${y(0)}Z" fill="var(--brand)" opacity=".08"/>
-  <path d="${d}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>
-  <circle cx="${x(n-1)}" cy="${y(pts[n-1].v)}" r="4.5" fill="var(--brand)" stroke="var(--surface)" stroke-width="2"/>
-  ${pts.map((p,i)=>new Date(p.t).getMinutes()===0&&(i%2===0||n<10)?`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${String(new Date(p.t).getHours()).padStart(2,'0')}:00</text>`:'').join('')}
- </svg>`;
-}
-function barChart(ok){
- if(!ok.length)return '';
- const H1=3600000,start=Math.floor(Math.min(...ok.map(o=>o.t))/H1)*H1,end=Math.floor(Date.now()/H1)*H1,n=Math.max(4,Math.round((end-start)/H1)+1),b=Array(n).fill(0);
- ok.forEach(o=>{const i=Math.floor((o.t-start)/H1);if(i>=0&&i<n)b[i]++});
- const W=700,H=220,pl=30,pr=6,pt=12,pb=28,max=Math.max(4,Math.ceil(Math.max(...b)/2)*2),bw=(W-pl-pr)/n,y=v=>pt+(H-pt-pb)*(1-v/max);
- return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bestellungen pro Stunde">
-  ${[0,max/2,max].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}
-  ${b.map((v,i)=>`<rect x="${pl+i*bw+bw*.2}" y="${y(v)}" width="${bw*.6}" height="${Math.max(0,y(0)-y(v))}" rx="3" fill="var(--brand)" opacity="${i===n-1?.45:1}"/><text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${String(new Date(start+i*H1).getHours()).padStart(2,'0')}</text>`).join('')}
- </svg>`;
-}
-function donut(rows,rev){
+function bars(B,fmt,ariaL){
+ const W=700,H=230,pl=86,pr=8,pt=14,pb=30,n=B.length,max=niceMax(Math.max(1,...B.map(b=>b.v))),bw=(W-pl-pr)/n,y=v=>pt+(H-pt-pb)*(1-v/max),avg=B.filter(b=>!b.part).reduce((a,b)=>a+b.v,0)/Math.max(1,B.filter(b=>!b.part).length);
+ const every=Math.ceil(n/12);
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${ariaL}">
+  ${[0,.5,1].map(f=>`<line x1="${pl}" x2="${W-pr}" y1="${y(max*f)}" y2="${y(max*f)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(max*f)+4}" text-anchor="end">${fmt(max*f)}</text>`).join('')}
+  ${B.map((b,i)=>{const x=pl+i*bw,w=Math.max(3,bw-Math.min(10,bw*.3)),hh=Math.max(0,y(0)-y(b.v));return `<g class="hit" data-tip="${esc(b.tip)}"><rect x="${x}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="transparent"/><path d="M${x+(bw-w)/2},${y(0)}v${-Math.max(0,hh-4)}q0,-4 4,-4h${w-8}q4,0 4,4v${Math.max(0,hh-4)}z" fill="var(--brand)" opacity="${b.part?.45:b.dim?.55:1}"/></g>${i%every===0?`<text x="${x+bw/2}" y="${H-9}" text-anchor="middle">${b.l}</text>`:''}`}).join('')}
+  ${avg?`<line x1="${pl}" x2="${W-pr}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--mute)" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${W-pr}" y="${y(avg)-6}" text-anchor="end" style="fill:var(--mute)">Ø ${fmt(avg)}</text>`:''}
+ </svg>`}
+function revBars(A,d){const now=Date.now();
+ if(sp==='1'){const S=36e5,st=Math.floor(Math.min(now-6*S,...A.map(o=>o.t))/S)*S,n=Math.round((Math.floor(now/S)*S-st)/S)+1;
+  return bars(Array.from({length:n},(_,i)=>{const t=st+i*S,L=A.filter(o=>o.t>=t&&o.t<t+S),v=sum(L,o=>o.total),h=String(new Date(t).getHours()).padStart(2,'0');return {v,l:h,part:i===n-1,tip:`${h}:00–${h}:59 Uhr · ${eur(v)} · ${L.length} Best.`}}),eur0,'Umsatz pro Stunde')}
+ const d0=new Date();d0.setHours(0,0,0,0);
+ return bars(Array.from({length:d.n},(_,i)=>{const t=d0.getTime()-(d.n-1-i)*DAY,L=A.filter(o=>o.t>=t&&o.t<t+DAY),v=sum(L,o=>o.total),dt=new Date(t),wd=dt.getDay();return {v,l:d.n===7?WD[wd]:dt.getDate()+'.',part:i===d.n-1,dim:false,tip:`${WDL[wd]}, ${dt.getDate()}.${dt.getMonth()+1}. · ${eur(v)} · ${L.length} Best.`}}),eur0,'Umsatz pro Tag')}
+function heat(all){const now=Date.now(),L=all.filter(o=>o.t>=now-28*DAY&&!o.rej),M=Array.from({length:7},()=>Array(12).fill(0));
+ L.forEach(o=>{const d=new Date(o.t),h=d.getHours();if(h>=11&&h<=22)M[(d.getDay()+6)%7][h-11]++});
+ const max=Math.max(1,...M.flat()),days=['Mo','Di','Mi','Do','Fr','Sa','So'],full=[1,2,3,4,5,6,0].map(i=>WDL[i]);
+ let best=[0,0];M.forEach((r,i)=>r.forEach((v,j)=>{if(v>M[best[0]][best[1]])best=[i,j]}));
+ return `<div class="heat" role="img" aria-label="Bestellungen nach Wochentag und Uhrzeit, letzte 4 Wochen"><span></span>${Array.from({length:12},(_,j)=>`<span class="hx">${j%2===0?11+j:''}</span>`).join('')}
+  ${M.map((r,i)=>`<span class="hy">${days[i]}</span>${r.map((v,j)=>`<i data-tip="${full[i]}, ${11+j}–${12+j} Uhr · Ø ${(v/4).toFixed(1).replace('.',',')} Bestellungen" style="--a:${(v/max).toFixed(3)}"></i>`).join('')}`).join('')}</div>
+  <div class="hleg"><span>wenig</span><s></s><span>viel los</span><b>Am vollsten: ${full[best[0]]} ${11+best[1]}–${12+best[1]} Uhr</b></div>`}
+function hbars(rows,unit){const mx=Math.max(1,...rows.map(r=>r[1]));return `<div class="hb">${rows.map(([l,v,txt])=>`<div data-tip="${esc(l)} · ${esc(txt)}"><span>${esc(l)}</span><b>${txt}</b><s><i style="width:${v/mx*100}%"></i></s></div>`).join('')}</div>`}
+function donut(rows,tot){
  const R=60,C=2*Math.PI*R;let off=0;
- const segs=rows.filter(x=>x.r).map(x=>{const f=x.r/rev,s=`<circle r="${R}" cx="75" cy="75" fill="none" stroke="${x.c.c}" stroke-width="22" stroke-dasharray="${(f*C-2).toFixed(2)} ${C}" stroke-dashoffset="${(-off*C).toFixed(2)}" transform="rotate(-90 75 75)"/>`;off+=f;return s}).join('');
- return `<div class="donut"><svg viewBox="0 0 150 150" role="img" aria-label="Umsatz nach Kanal">${segs}<text x="75" y="72" text-anchor="middle" style="font:600 22px 'Nunito Sans';fill:var(--ink)">${rows.reduce((a,x)=>a+x.n,0)}</text><text x="75" y="92" text-anchor="middle" style="font:12px 'Nunito Sans';fill:var(--mute)">Bestellungen</text></svg>
-  <div class="leg">${rows.map(x=>`<div><i style="background:${x.c.c}"></i><span>${x.c.l}<small>${x.n} Best.</small></span><b>${rev?Math.round(x.r/rev*100):0} %</b></div>`).join('')}</div></div>`;
-}
+ const segs=rows.filter(x=>x.r).map(x=>{const f=x.r/tot,s=`<circle data-tip="${x.l} · ${eur(x.r)} · ${x.n} Best." r="${R}" cx="75" cy="75" fill="none" stroke="${x.c}" stroke-width="22" stroke-dasharray="${Math.max(0,f*C-2).toFixed(2)} ${C}" stroke-dashoffset="${(-off*C).toFixed(2)}" transform="rotate(-90 75 75)"/>`;off+=f;return s}).join('');
+ return `<div class="donut"><svg viewBox="0 0 150 150" role="img" aria-label="Umsatz nach Kanal">${segs}<text x="75" y="72" text-anchor="middle" style="font:700 22px 'Nunito Sans';fill:var(--ink)">${rows.reduce((a,x)=>a+x.n,0)}</text><text x="75" y="92" text-anchor="middle" style="font:12px 'Nunito Sans';fill:var(--mute)">Bestellungen</text></svg>
+  <div class="leg">${rows.map(x=>`<div><i style="background:${x.c}"></i><span>${x.l}<small>${x.n} Best.</small></span><b>${tot?Math.round(x.r/tot*100):0} %</b></div>`).join('')}</div></div>`}
 function renderStats(){
- const T=today(),ok=T.filter(o=>!['neu','abgelehnt'].includes(o.st)),rev=ok.reduce((a,o)=>a+o.total,0),paid=ok.reduce((a,o)=>a+com(o),0);
- const own=ok.filter(o=>!CH[o.src]?.com).reduce((a,o)=>a+o.total,0),saved=Math.round(own*.13);
- const rows=Object.entries(CH).map(([k,c])=>{const L=ok.filter(o=>o.src===k),r=L.reduce((a,o)=>a+o.total,0),p=L.reduce((a,o)=>a+com(o),0);return {k,c,n:L.length,r,p}});
- const tops={};ok.forEach(o=>o.items.forEach(i=>{const k=+(i.name.match(/^\d+/)||[0])[0];if(SIDES.includes(k))return;tops[i.name]=(tops[i.name]||0)+i.q}));
- const top=Object.entries(tops).sort((a,b)=>b[1]-a[1]).slice(0,6),tmax=top.length?top[0][1]:1;
- const pr=ok.filter(o=>o.ready&&o.acc),avg=pr.length?Math.round(pr.reduce((a,o)=>a+(o.ready-o.acc),0)/pr.length/60000):0;
- const late=pr.filter(o=>o.ready>due(o)).length;
- const cnt=f=>ok.filter(f).length,PAY=[['Online bezahlt',cnt(o=>o.pay==='online')],['Bar',cnt(o=>o.pay==='bar')],['Karte an der Tür / Theke',cnt(o=>o.pay==='karte')],['Lieferung',cnt(o=>o.mode==='del')],['Abholung',cnt(o=>o.mode==='pick')]];
+ const d=statData(),A=d.A.filter(o=>!o.rej&&!o.open),B=d.B.filter(o=>!o.rej&&!o.open),rej=d.A.filter(o=>o.rej);
+ const rev=sum(A,o=>o.total),revB=sum(B,o=>o.total),avg=A.length?rev/A.length:0,avgB=B.length?revB/B.length:0;
+ const seen={};d.all.forEach(o=>{if(o.cust)seen[o.cust]=Math.min(seen[o.cust]??o.t,o.t)});const isNew=o=>seen[o.cust]>=o.t;
+ const newC=new Set(A.filter(isNew).map(o=>o.cust)).size,custs=new Set(A.map(o=>o.cust)).size,ret=A.filter(o=>!isNew(o)).length,retP=A.length?Math.round(ret/A.length*100):0,retPB=B.length?Math.round(B.filter(o=>!isNew(o)).length/B.length*100):0;
+ const P=A.filter(o=>o.prep!=null),prep=P.length?Math.round(sum(P,o=>o.prep)/P.length):0,onT=P.length?Math.round(P.filter(o=>!o.late).length/P.length*100):100;
+ const qty={},rv={};A.forEach(o=>o.items.forEach(([n,q,s])=>{if(!FOOD.includes(n))return;qty[n]=(qty[n]||0)+q;rv[n]=(rv[n]||0)+s}));
+ const top=Object.keys(qty).sort((a,b)=>qty[b]-qty[a]).slice(0,8),low=FOOD.slice().sort((a,b)=>(qty[a]||0)-(qty[b]||0)).slice(0,6);
+ const ch=[['app','Eigener Shop','var(--c-app)'],['wa','WhatsApp','var(--c-wa)']].map(([k,l,c])=>{const L=A.filter(o=>o.src===k);return {l,c,n:L.length,r:sum(L,o=>o.total)}});
+ const zones=[...new Set(STREETS.map(s=>s[1]))].map(z=>{const L=A.filter(o=>o.zone===z);return [z,L.length,`${L.length} Lief. · Ø ${eur(L.length?sum(L,o=>o.total)/L.length:0)}`]});
+ const pick=A.filter(o=>o.mode==='pick').length,cnt=f=>A.filter(f).length,pct=n=>A.length?Math.round(n/A.length*100):0;
+ const CU={};A.forEach(o=>{const c=CU[o.cust]||(CU[o.cust]={name:o.name,n:0,r:0,last:0});c.n++;c.r+=o.total;c.last=Math.max(c.last,o.t)});
+ const best=Object.values(CU).sort((a,b)=>b.r-a.r).slice(0,5);
+ const nm=n=>`${n}. ${MI[n]?.name||''}`,ago=t=>{const x=Math.floor((Date.now()-t)/DAY);return x<1?'heute':x===1?'gestern':`vor ${x} Tagen`};
+ const seg=[['1','Heute'],['7','7 Tage'],['30','30 Tage']].map(([k,l])=>`<button data-sp="${k}" aria-pressed="${sp===k}">${l}</button>`).join('');
  $('view').innerHTML=`<div class="page"><div class="wrap">
+  <div class="tools"><div class="segs">${seg}</div><span class="grow"></span><span class="demo">Beispieldaten für die Demo</span></div>
   <div class="k4">
-   <div class="kc"><span>Umsatz</span><b>${eur(rev)}</b><small>${ok.length} Bestellungen, Ø ${eur(ok.length?Math.round(rev/ok.length):0)}</small></div>
-   <div class="kc"><span>Zubereitung</span><b>${avg} Min</b><small>${pr.length?Math.round((pr.length-late)/pr.length*100):100} % pünktlich</small></div>
-   <div class="kc"><span>Stammkunden</span><b>${ok.length?Math.round(ok.filter(o=>visits(o)>=2).length/ok.length*100):0} %</b><small>der Bestellungen von Wiederholern</small></div>
-   <div class="kc"><span>Gespart durch eigene Kanäle</span><b class="up">${eur(saved)}</b><small>keine Provision, Lieferando nähme 13 %</small></div>
+   <div class="kc"><span>Umsatz</span><b>${eur(rev)}</b>${delta(rev,revB)}</div>
+   <div class="kc"><span>Bestellungen</span><b>${A.length}</b>${delta(A.length,B.length)}</div>
+   <div class="kc"><span>Ø Bestellwert</span><b>${eur(avg)}</b>${delta(avg,avgB)}</div>
+   <div class="kc"><span>Stammkunden</span><b>${retP} %</b>${delta(retP,retPB)}</div>
   </div>
   <div class="grid">
-   <div class="panel"><h3>Umsatz im Tagesverlauf</h3><p class="ps">Aufaddiert, alle Kanäle</p>${lineChart(ok)}</div>
-   <div class="panel"><h3>Umsatz nach Kanal</h3><p class="ps">Anteil am Umsatz heute</p>${donut(rows,rev||1)}</div>
+   <div class="panel"><h3>${sp==='1'?'Umsatz pro Stunde':'Umsatz pro Tag'}</h3><p class="ps">${sp==='1'?'Heute, laufende Stunde heller':'Heute heller, weil der Tag noch läuft'} · gestrichelt der Durchschnitt</p>${revBars(A,d)}</div>
+   <div class="panel"><h3>Kanal</h3><p class="ps">Anteil am Umsatz</p>${donut(ch,rev)}</div>
   </div>
   <div class="grid">
-   <div class="panel"><h3>Bestellungen pro Stunde</h3><p class="ps">Wann am meisten los ist</p>${barChart(ok)}</div>
-   <div class="panel"><h3>Meistverkauft</h3><p class="ps">ohne Getränke und Beilagen</p>${top.length?`<div class="hb">${top.map(([n,q])=>`<div><span>${esc(n)}</span><b>${q}×</b><s><i style="width:${q/tmax*100}%"></i></s></div>`).join('')}</div>`:'<p style="color:var(--mute)">Noch nichts verkauft.</p>'}</div>
+   <div class="panel"><h3>Stoßzeiten</h3><p class="ps">Bestellungen nach Wochentag und Uhrzeit, letzte 4 Wochen. Hilft bei Personal und Einkauf.</p>${heat(d.all)}</div>
+   <div class="panel"><h3>Küche</h3><p class="ps">${d.lbl}</p><div class="kl">
+    <div><span>Ø Zubereitung</span><b>${prep} Min</b></div>
+    <div><span>Pünktlich fertig</span><b>${onT} %</b></div>
+    <div><span>Abgelehnt</span><b>${rej.length}</b><small>${rej.length?eur(sum(rej,o=>o.total))+' entgangen':'keine'}</small></div>
+    <div><span>Lieferung / Abholung</span><b>${pct(A.length-pick)} / ${pct(pick)} %</b></div>
+   </div></div>
   </div>
-  <div class="grid">
-   <div class="panel"><h3>Bezahlung und Art</h3><p class="ps">Wie die Kunden heute bestellt und bezahlt haben</p><div class="hb">${PAY.map(([l,n])=>`<div><span>${l}</span><b>${n} · ${ok.length?Math.round(n/ok.length*100):0} %</b><s><i style="width:${ok.length?n/ok.length*100:0}%"></i></s></div>`).join('')}</div></div>
-   <div class="panel"><h3>Ersparnis</h3><p class="ps">Eigener Shop und WhatsApp</p><div class="save">
-    <div><span>Umsatz heute, ohne Provision</span><b>${eur(own)}</b></div>
-    <div><span>Über Lieferando wären weg (13 %)</span><b class="neg">−${eur(saved)}</b></div>
-    <div class="tot"><span>Heute gespart</span><b>${eur(saved)}</b></div>
-   </div><p class="note">Bei 30 Tagen wie heute sind das etwa <b style="color:var(--ok)">${eur(saved*30)}</b> im Monat. Lieferando-Satz als Beispielwert.</p></div>
+  <div class="grid g3">
+   <div class="panel"><h3>Renner</h3><p class="ps">Meistverkauft, ohne Getränke und Extras</p>${top.length?hbars(top.map(n=>[nm(n),qty[n],`${qty[n]}× · ${eur0(rv[n])}`])):'<p class="emp">Noch nichts verkauft.</p>'}</div>
+   <div class="panel"><h3>Wenig gefragt</h3><p class="ps">Kandidaten zum Streichen oder Bewerben</p><div class="lo">${low.map(n=>`<div><span>${esc(nm(n))}</span><b>${qty[n]||0}×</b></div>`).join('')}</div></div>
   </div>
- </div></div>`;
+  <div class="grid g3">
+   <div class="panel"><h3>Beste Kunden</h3><p class="ps">${d.lbl}, nach Umsatz · ${newC} neue von ${custs} Kunden</p><div class="lo cu">${best.map(c=>`<div><span>${esc(c.name)}<small>${c.n} Bestellungen · zuletzt ${ago(c.last)}</small></span><b>${eur(c.r)}</b></div>`).join('')||'<p class="emp">Noch keine Kunden.</p>'}</div></div>
+   <div class="panel"><h3>Liefergebiete und Bezahlung</h3><p class="ps">Wohin geliefert wird und wie bezahlt wird</p>${hbars(zones)}<div class="pay">${[['Online',cnt(o=>o.pay==='online')],['Bar',cnt(o=>o.pay==='bar')],['Karte',cnt(o=>o.pay==='karte')]].map(([l,n])=>`<div><b>${pct(n)} %</b><span>${l}</span></div>`).join('')}</div></div>
+  </div>
+ </div></div>`.replaceAll('$CMP',d.cmp);
 }
+let tipEl=null;
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t||!$('view').contains(t)){if(tipEl)tipEl.hidden=true;return}
+ if(!tipEl){tipEl=document.createElement('div');tipEl.className='tip';document.body.append(tipEl)}
+ tipEl.textContent=t.dataset.tip;tipEl.hidden=false;const w=tipEl.offsetWidth,x=Math.min(innerWidth-w-8,Math.max(8,e.clientX-w/2));tipEl.style.left=x+'px';tipEl.style.top=Math.max(8,e.clientY-tipEl.offsetHeight-14)+'px'});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b){sp=b.dataset.sp;SS.set('roza-dash-sp',sp);renderStats()}});
 
 const TABS=[['kitchen','Küche',IC.kitchen],['hist','Verlauf',IC.list],['menu','Speisekarte',IC.menu],['stats','Auswertung',IC.chart]];
 const TITLE={kitchen:'Küche',hist:'Verlauf',menu:'Speisekarte',stats:'Auswertung'};
