@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1c1b1a">
+<meta name="theme-color" content="#0a0a0b">
 <title>ROZA Küche</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,10 +19,10 @@
  --c-app:#d42a1e;--c-wa:#1d9b54;--c-tel:#2457c5;--c-lief:#f27a00;
  --sh:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04)}
 :root[data-theme=dark]{color-scheme:dark;
- --bg:#121212;--surface:#1c1c1b;--sunk:#232322;--line:#2e2e2c;--line2:#3c3c39;--ink:#f0efeb;--mute:#a8a59e;--faint:#77756f;
- --brand:#e5483b;--brand2:#cf3428;--brandbg:#3a1c19;--side:#0b0b0b;--side2:#1d1d1c;
- --ok:#47b87c;--okbg:#17291f;--warn:#e9a53c;--warnbg:#33270f;--late:#ef5a4d;--latebg:#3a1b18;--blue:#7ba3f0;--bluebg:#1b2436;
- --c-app:#e5483b;--c-wa:#2fb565;--c-tel:#6d97ec;--c-lief:#ff8c1a;--sh:none}
+ --bg:#050505;--surface:#121212;--sunk:#1a1a1a;--line:#242424;--line2:#333;--ink:#f5f5f5;--mute:#a6a6a6;--faint:#6e6e6e;
+ --brand:#e8443a;--brand2:#d23329;--brandbg:#3a1a18;--side:#000;--side2:#161616;
+ --ok:#3fbf7a;--okbg:#142a1e;--warn:#f0a83a;--warnhd:#f0a83a;--warnbg:#33260f;--late:#f0574c;--latebg:#3a1917;--blue:#7aa6f5;--bluebg:#18233a;
+ --c-app:#e8443a;--c-wa:#25a35c;--c-tel:#3f74e0;--c-lief:#f27a00;--sh:0 1px 0 rgba(255,255,255,.03) inset}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 [hidden]{display:none!important}
@@ -264,7 +264,7 @@ table{width:100%;border-collapse:collapse}
 .hb div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14.5px}
 .hb b{font-weight:600}
 .hb s{grid-column:1/-1;height:6px;border-radius:99px;background:var(--sunk);overflow:hidden;text-decoration:none}
-.hb s i{display:block;height:100%;background:var(--ink);border-radius:inherit}
+.hb s i{display:block;height:100%;background:var(--mute);border-radius:inherit}
 .save{display:grid;gap:8px;font-size:14.5px}
 .save div{display:flex;justify-content:space-between;gap:10px}
 .save .tot{border-top:1px solid var(--line2);padding-top:10px;font-weight:600}
@@ -301,6 +301,11 @@ table{width:100%;border-collapse:collapse}
 .toasts{position:fixed;right:20px;bottom:20px;z-index:60;display:grid;gap:8px;width:min(380px,calc(100% - 32px))}
 .toast{background:#1c1b1a;color:#f1efea;border-radius:8px;padding:12px 14px;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .bnav{display:none}
+[data-theme=dark] .toast{background:#2a2b30;border:1px solid var(--line2)}
+[data-theme=dark] .side{border-right:1px solid var(--line)}
+[data-theme=dark] .segs button[aria-pressed=true],[data-theme=dark] .cats button[aria-pressed=true]{background:var(--line2);color:var(--ink);border-color:var(--line2)}
+[data-theme=dark] .top{background:var(--bg)}
+[data-theme=dark] .tk{background:var(--surface)}
 
 @media (max-width:1280px){.sum .opt{display:none}}
 @media (max-width:1100px){
@@ -331,7 +336,6 @@ table{width:100%;border-collapse:collapse}
  .tmobile .tg{flex-direction:row;color:var(--ink);border:1px solid var(--line2);height:42px;padding:0 10px;font-size:13px;gap:7px;width:auto}
  .tmobile .tg i{width:30px;height:18px;background:var(--line2)}.tmobile .tg i::after{width:12px;height:12px}.tmobile .tg[aria-pressed=true] i::after{transform:translateX(12px)}
  .tmobile .tg[aria-pressed=true] i{background:#2fa866}.tmobile .tg.busy[aria-pressed=true] i{background:#e39b1b}
- #phone .lb{display:none}#phone{padding:0 12px}
  .board{grid-template-columns:1fr;padding:12px;grid-template-rows:auto 1fr;gap:12px}
  .segs.colsw{display:flex;width:100%}
  .colsw button{flex:1}
@@ -352,7 +356,8 @@ table{width:100%;border-collapse:collapse}
  .chart text{font-size:20px}
  .donut{flex-direction:column;align-items:stretch}.donut svg{align-self:center}
 }
-@media (max-width:360px){.tmobile .tg .lb{display:none}}
+@media (max-width:440px){.top .tt{display:none}.tmobile{margin-right:auto}}
+@media (max-width:340px){.tmobile .tg .lb{display:none}}
 @media print{body *{visibility:hidden}.bon,.bon *{visibility:visible}.bon{position:fixed;left:0;top:0;border:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -387,14 +392,13 @@ table{width:100%;border-collapse:collapse}
    <div class="tmobile"><button class="tg" data-tg="shop" aria-pressed="true"><i></i><span class="lb">Online</span></button><button class="tg busy" data-tg="busy" aria-pressed="false"><i></i><span class="lb">+15</span></button></div>
    <div class="sum" id="sum"></div>
    <span class="clock" id="clock"></span>
-   <button class="b" id="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span class="lb">Telefonbestellung</span></button>
+   <button class="ic" id="themeb" title="Hell / Schwarz umschalten"></button>
    <button class="ic" id="sound" aria-pressed="true" title="Ton bei neuen Bestellungen"></button>
    <div class="menu"><button class="ic" id="more" aria-haspopup="true" aria-expanded="false" title="Mehr"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
     <div class="drop" id="drop" hidden>
      <a href="index.html" target="_blank" rel="noopener">Bestellshop öffnen</a>
      <button id="snd2">Ton: an</button>
-     <button id="theme">Dunkle Ansicht</button>
-     <hr><small>Demo</small>
+          <hr><small>Demo</small>
      <button id="test">Testbestellung jetzt</button>
      <button id="sim">Bestellungen simulieren: an</button>
      <button id="reset">Demo-Daten zurücksetzen</button>
@@ -426,7 +430,7 @@ const mem={};
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
 const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 const KEY='roza-orders-v1';
-const load=()=>{try{const a=JSON.parse(LS.get(KEY)||'[]');return Array.isArray(a)?a.filter(o=>o.src!=='wolt'):[]}catch(e){return[]}};
+const load=()=>{try{const a=JSON.parse(LS.get(KEY)||'[]');return Array.isArray(a)?a.filter(o=>o.src==='app'||o.src==='wa'):[]}catch(e){return[]}};
 let O=load();
 const store=()=>LS.set(KEY,JSON.stringify(O.slice(-150)));
 
@@ -436,7 +440,7 @@ const MI={};MENU.forEach(([c,L])=>L.forEach(i=>MI[i[0]]={n:i[0],name:i[1],price:
 const soldOut=()=>{try{const a=JSON.parse(LS.get('roza-soldout')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 const setSold=a=>LS.set('roza-soldout',JSON.stringify(a));
 
-const CH={app:{l:'Eigener Shop',c:'var(--c-app)'},wa:{l:'WhatsApp',c:'var(--c-wa)'},tel:{l:'Telefon',c:'var(--c-tel)'},lief:{l:'Lieferando',c:'var(--c-lief)',com:.13}};
+const CH={app:{l:'Eigener Shop',c:'var(--c-app)'},wa:{l:'WhatsApp',c:'var(--c-wa)'}};
 const com=o=>Math.round(o.total*(CH[o.src]?.com||0));
 const ST={neu:'Neu',zub:'In Zubereitung',weg:'Unterwegs',fertig:'Abgeschlossen',abgelehnt:'Abgelehnt'};
 const stLabel=o=>o.st==='weg'&&o.mode==='pick'?'Abholbereit':ST[o.st];
@@ -448,6 +452,8 @@ const IC={
  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 0 0 3 3v7M7 3v6M10 3v8a3 3 0 0 1-3 3M17 21V3c-2.5 1-4 4-4 8h4"/></svg>',
  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  bon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>'
 };
@@ -470,8 +476,7 @@ function makeOrder(src,ageMin,st){
  if(!items.length){const d=MI[1];items.push({q:1,name:'1. '+d.name,extra:'',sum:d.price})}
  if(Math.random()<.55){const k=rnd(SIDES),d=MI[k];if(d){const q=1+Math.floor(Math.random()*2);items.push({q,name:`${k}. ${d.name}`,extra:'',sum:d.price*q})}}
  const mode=Math.random()<.65?'del':'pick',[street,zone]=rnd(STREETS),sub=items.reduce((a,b)=>a+b.sum,0),fee=mode==='del'?300:0,t=Date.now()-ageMin*60000;
- const pl=src==='lief';
- const o={id:'o'+t+Math.floor(Math.random()*999),no:(pl?'LF-':src==='tel'?'T-':'R-')+(1000+Math.floor(Math.random()*9000)),t,src,mode,slot:'asap',name:rnd(NAMES),phone:'0151 '+(1000000+Math.floor(Math.random()*8999999)),street:mode==='del'?street:'',zone:mode==='del'?zone:'',items,sub,fee,total:sub+fee,pay:pl?'plat':src==='wa'||src==='tel'?rnd(['bar','karte']):rnd(['online','online','bar','karte']),note:Math.random()<.25?rnd(NOTES):'',st:st||'neu',visits:rnd([1,1,2,3,4,6,9,14])};
+ const o={id:'o'+t+Math.floor(Math.random()*999),no:(src==='wa'?'W-':'R-')+(1000+Math.floor(Math.random()*9000)),t,src,mode,slot:'asap',name:rnd(NAMES),phone:'0151 '+(1000000+Math.floor(Math.random()*8999999)),street:mode==='del'?street:'',zone:mode==='del'?zone:'',items,sub,fee,total:sub+fee,pay:src==='wa'?rnd(['bar','karte']):rnd(['online','online','bar','karte']),note:Math.random()<.25?rnd(NOTES):'',st:st||'neu',visits:rnd([1,1,2,3,4,6,9,14])};
  if(o.st!=='neu'){o.acc=t+2*60000;o.eta=rnd([20,25,30,30,45])}
  if(o.st==='weg'||o.st==='fertig')o.ready=o.acc+(o.eta-rnd([2,4,6,-3]))*60000;
  if(o.st==='fertig')o.fin=o.ready+(mode==='del'?14:6)*60000;
@@ -480,10 +485,10 @@ function makeOrder(src,ageMin,st){
 }
 function seed(force){
  const day=new Date().toDateString();
- if(!force&&LS.get('roza-dash-seeded4')===day&&O.length)return;
+ if(!force&&LS.get('roza-dash-seeded5')===day&&O.length)return;
  O=O.filter(o=>o.t>Date.now()-16*3600000&&!o.demo);
- [['app',330,'fertig'],['lief',318,'fertig'],['app',300,'fertig'],['wa',282,'fertig'],['lief',265,'fertig'],['tel',240,'fertig'],['app',228,'fertig'],['app',214,'fertig'],['lief',196,'fertig'],['app',181,'fertig'],['wa',170,'fertig'],['app',158,'fertig'],['lief',150,'fertig'],['app',138,'fertig'],['tel',121,'fertig'],['app',109,'fertig'],['app',101,'fertig'],['wa',96,'fertig'],['lief',84,'fertig'],['app',71,'fertig'],['app',62,'fertig'],['tel',52,'fertig'],['app',38,'weg'],['lief',31,'weg'],['app',24,'zub'],['lief',13,'zub'],['wa',3,'neu']].forEach(([s,a,st])=>{const o=makeOrder(s,a,st);o.demo=1;O.push(o)});
- O.sort((a,b)=>a.t-b.t);LS.set('roza-dash-seeded4',day);store();
+ [['app',330,'fertig'],['app',318,'fertig'],['app',300,'fertig'],['wa',282,'fertig'],['app',265,'fertig'],['app',240,'fertig'],['app',228,'fertig'],['app',214,'fertig'],['app',196,'fertig'],['app',181,'fertig'],['wa',170,'fertig'],['app',158,'fertig'],['app',150,'fertig'],['app',138,'fertig'],['wa',121,'fertig'],['app',109,'fertig'],['app',101,'fertig'],['wa',96,'fertig'],['app',84,'fertig'],['app',71,'fertig'],['app',62,'fertig'],['app',52,'fertig'],['app',38,'weg'],['app',31,'weg'],['app',24,'zub'],['app',13,'zub'],['wa',3,'neu']].forEach(([s,a,st])=>{const o=makeOrder(s,a,st);o.demo=1;O.push(o)});
+ O.sort((a,b)=>a.t-b.t);LS.set('roza-dash-seeded5',day);store();
 }
 
 let actx=null;
@@ -617,14 +622,13 @@ function barChart(ok){
  const W=700,H=220,pl=30,pr=6,pt=12,pb=28,max=Math.max(4,Math.ceil(Math.max(...b)/2)*2),bw=(W-pl-pr)/n,y=v=>pt+(H-pt-pb)*(1-v/max);
  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bestellungen pro Stunde">
   ${[0,max/2,max].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}
-  ${b.map((v,i)=>`<rect x="${pl+i*bw+bw*.2}" y="${y(v)}" width="${bw*.6}" height="${Math.max(0,y(0)-y(v))}" rx="3" fill="var(--ink)" opacity="${i===n-1?.35:.85}"/><text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${String(new Date(start+i*H1).getHours()).padStart(2,'0')}</text>`).join('')}
+  ${b.map((v,i)=>`<rect x="${pl+i*bw+bw*.2}" y="${y(v)}" width="${bw*.6}" height="${Math.max(0,y(0)-y(v))}" rx="3" fill="var(--mute)" opacity="${i===n-1?.4:.9}"/><text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${String(new Date(start+i*H1).getHours()).padStart(2,'0')}</text>`).join('')}
  </svg>`;
 }
 function donut(rows,rev){
  const R=60,C=2*Math.PI*R;let off=0;
  const segs=rows.filter(x=>x.r).map(x=>{const f=x.r/rev,s=`<circle r="${R}" cx="75" cy="75" fill="none" stroke="${x.c.c}" stroke-width="22" stroke-dasharray="${(f*C-2).toFixed(2)} ${C}" stroke-dashoffset="${(-off*C).toFixed(2)}" transform="rotate(-90 75 75)"/>`;off+=f;return s}).join('');
- const own=rows.filter(x=>!x.c.com).reduce((a,x)=>a+x.r,0);
- return `<div class="donut"><svg viewBox="0 0 150 150" role="img" aria-label="Umsatz nach Kanal">${segs}<text x="75" y="72" text-anchor="middle" style="font:600 22px 'IBM Plex Sans';fill:var(--ink)">${Math.round(own/rev*100)} %</text><text x="75" y="92" text-anchor="middle" style="font:12px 'IBM Plex Sans';fill:var(--mute)">ohne Provision</text></svg>
+ return `<div class="donut"><svg viewBox="0 0 150 150" role="img" aria-label="Umsatz nach Kanal">${segs}<text x="75" y="72" text-anchor="middle" style="font:600 22px 'IBM Plex Sans';fill:var(--ink)">${rows.reduce((a,x)=>a+x.n,0)}</text><text x="75" y="92" text-anchor="middle" style="font:12px 'IBM Plex Sans';fill:var(--mute)">Bestellungen</text></svg>
   <div class="leg">${rows.map(x=>`<div><i style="background:${x.c.c}"></i><span>${x.c.l}<small>${x.n} Best.</small></span><b>${rev?Math.round(x.r/rev*100):0} %</b></div>`).join('')}</div></div>`;
 }
 function renderStats(){
@@ -635,12 +639,13 @@ function renderStats(){
  const top=Object.entries(tops).sort((a,b)=>b[1]-a[1]).slice(0,6),tmax=top.length?top[0][1]:1;
  const pr=ok.filter(o=>o.ready&&o.acc),avg=pr.length?Math.round(pr.reduce((a,o)=>a+(o.ready-o.acc),0)/pr.length/60000):0;
  const late=pr.filter(o=>o.ready>due(o)).length;
+ const cnt=f=>ok.filter(f).length,PAY=[['Online bezahlt',cnt(o=>o.pay==='online')],['Bar',cnt(o=>o.pay==='bar')],['Karte an der Tür / Theke',cnt(o=>o.pay==='karte')],['Lieferung',cnt(o=>o.mode==='del')],['Abholung',cnt(o=>o.mode==='pick')]];
  $('view').innerHTML=`<div class="page"><div class="wrap">
   <div class="k4">
    <div class="kc"><span>Umsatz</span><b>${eur(rev)}</b><small>${ok.length} Bestellungen, Ø ${eur(ok.length?Math.round(rev/ok.length):0)}</small></div>
    <div class="kc"><span>Zubereitung</span><b>${avg} Min</b><small>${pr.length?Math.round((pr.length-late)/pr.length*100):100} % pünktlich</small></div>
-   <div class="kc"><span>Provision an Lieferando</span><b class="neg">${eur(paid)}</b><small>${rows.find(x=>x.k==='lief').n} Bestellungen über Lieferando</small></div>
-   <div class="kc"><span>Gespart durch eigene Kanäle</span><b class="up">${eur(saved)}</b><small>so viel hätte Lieferando genommen</small></div>
+   <div class="kc"><span>Stammkunden</span><b>${ok.length?Math.round(ok.filter(o=>visits(o)>=2).length/ok.length*100):0} %</b><small>der Bestellungen von Wiederholern</small></div>
+   <div class="kc"><span>Gespart durch eigene Kanäle</span><b class="up">${eur(saved)}</b><small>keine Provision, Lieferando nähme 13 %</small></div>
   </div>
   <div class="grid">
    <div class="panel"><h3>Umsatz im Tagesverlauf</h3><p class="ps">Aufaddiert, alle Kanäle</p>${lineChart(ok)}</div>
@@ -651,13 +656,10 @@ function renderStats(){
    <div class="panel"><h3>Meistverkauft</h3><p class="ps">ohne Getränke und Beilagen</p>${top.length?`<div class="hb">${top.map(([n,q])=>`<div><span>${esc(n)}</span><b>${q}×</b><s><i style="width:${q/tmax*100}%"></i></s></div>`).join('')}</div>`:'<p style="color:var(--mute)">Noch nichts verkauft.</p>'}</div>
   </div>
   <div class="grid">
-   <div class="panel"><h3>Kanäle im Detail</h3><p class="ps">Was nach Provision bei ROZA bleibt</p>
-    <table class="ctab"><thead><tr><th>Kanal</th><th class="n">Bestellungen</th><th class="n">Umsatz</th><th class="n">Provision</th><th class="n">Bleibt</th></tr></thead>
-    <tbody>${rows.map(x=>`<tr><td>${plat({src:x.k})}</td><td class="n">${x.n}</td><td class="n">${eur(x.r)}</td><td class="n ${x.p?'neg':''}">${x.p?'−'+eur(x.p):'–'}</td><td class="n"><b>${eur(x.r-x.p)}</b></td></tr>`).join('')}</tbody>
-    <tfoot><tr><td>Gesamt</td><td class="n">${ok.length}</td><td class="n">${eur(rev)}</td><td class="n neg">−${eur(paid)}</td><td class="n">${eur(rev-paid)}</td></tr></tfoot></table></div>
-   <div class="panel"><h3>Ersparnis</h3><p class="ps">Eigener Shop, WhatsApp und Telefon</p><div class="save">
-    <div><span>Umsatz ohne Provision</span><b>${eur(own)}</b></div>
-    <div><span>Bei Lieferando wären weg (13 %)</span><b class="neg">−${eur(saved)}</b></div>
+   <div class="panel"><h3>Bezahlung und Art</h3><p class="ps">Wie die Kunden heute bestellt und bezahlt haben</p><div class="hb">${PAY.map(([l,n])=>`<div><span>${l}</span><b>${n} · ${ok.length?Math.round(n/ok.length*100):0} %</b><s><i style="width:${ok.length?n/ok.length*100:0}%"></i></s></div>`).join('')}</div></div>
+   <div class="panel"><h3>Ersparnis</h3><p class="ps">Eigener Shop und WhatsApp</p><div class="save">
+    <div><span>Umsatz heute, ohne Provision</span><b>${eur(own)}</b></div>
+    <div><span>Über Lieferando wären weg (13 %)</span><b class="neg">−${eur(saved)}</b></div>
     <div class="tot"><span>Heute gespart</span><b>${eur(saved)}</b></div>
    </div><p class="note">Bei 30 Tagen wie heute sind das etwa <b style="color:var(--ok)">${eur(saved*30)}</b> im Monat. Lieferando-Satz als Beispielwert.</p></div>
   </div>
@@ -686,7 +688,7 @@ function renderTop(){
  $('sound').setAttribute('aria-pressed',snd);$('sound').innerHTML=snd?IC.sound:IC.mute;
  $('snd2').textContent='Ton bei neuen Bestellungen: '+(snd?'an':'aus');
  $('sim').textContent='Bestellungen simulieren: '+(sim?'an':'aus');
- $('theme').textContent=document.documentElement.dataset.theme==='dark'?'Helle Ansicht':'Dunkle Ansicht';
+ $('themeb').innerHTML=document.documentElement.dataset.theme==='dark'?IC.sun:IC.moon;
 }
 function renderView(){({kitchen:renderKitchen,hist:renderHistory,menu:renderMenu,stats:renderStats})[view]()}
 function render(){renderTop();renderNav();renderView();drawer()}
@@ -725,12 +727,7 @@ $('mo').addEventListener('click',e=>{
  if(e.target===$('mo')||e.target.closest('[data-close]'))return closeModal();
  const dr=e.target.closest('#dorej');if(dr){const o=O.find(x=>x.id===dr.dataset.id),r=($('modal').querySelector('input[name=why]:checked')||{}).value;closeModal();open=null;setSt(o,'abgelehnt',{reason:r,fin:Date.now()});toast(`${esc(o.no)} abgelehnt.`)}
  if(e.target.closest('#print'))window.print();
- const ct=e.target.closest('[data-cat]');if(ct){tel.cat=+ct.dataset.cat;telRender()}
- const pk=e.target.closest('[data-add]');if(pk){const n=+pk.dataset.add;tel.c[n]=(tel.c[n]||0)+1;telRender()}
- const pm=e.target.closest('[data-minus]');if(pm){const n=+pm.dataset.minus;tel.c[n]=Math.max(0,(tel.c[n]||0)-1);if(!tel.c[n])delete tel.c[n];telRender()}
- if(e.target.closest('#telsave'))telSave();
 });
-$('mo').addEventListener('change',e=>{if(e.target.name==='tmode'){tel.mode=e.target.value;telRender()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('mo').hidden)closeModal();else if(open){open=null;drawer()}$('drop').hidden=true}});
 
 function bon(o){
@@ -739,36 +736,10 @@ function bon(o){
  openModal(`Bon ${esc(o.no)}`,`<div class="bon">${esc(txt)}</div>`,`<button class="b" data-close>Schließen</button><button class="b pri" id="print">Drucken</button>`);
 }
 
-const tel={c:{},mode:'pick',cat:0};
-function telRender(){
- const SO=soldOut(),sum=Object.entries(tel.c).reduce((a,[n,q])=>a+q*MI[n].price,0)+(tel.mode==='del'?300:0);
- const keep=id=>{const el=$(id);return el?el.value:''},v={n:keep('tname'),p:keep('tphone'),s:keep('tstreet'),pay:($('modal').querySelector('input[name=tpay]:checked')||{}).value||'bar'};
- const sc=$('modal').scrollTop,[,L]=MENU[tel.cat];
- openModal('Telefonbestellung',`
- <div class="g2"><div><label class="f" for="tname" style="margin-top:0">Name</label><input class="in" id="tname" value="${esc(v.n)}" autocomplete="off"></div><div><label class="f" for="tphone" style="margin-top:0">Telefon</label><input class="in" id="tphone" type="tel" value="${esc(v.p)}" autocomplete="off"></div></div>
- <label class="f">Art</label><div class="seg"><label><input type="radio" name="tmode" value="pick" ${tel.mode==='pick'?'checked':''}>Abholung</label><label><input type="radio" name="tmode" value="del" ${tel.mode==='del'?'checked':''}>Lieferung +3,00 €</label></div>
- ${tel.mode==='del'?`<label class="f" for="tstreet">Adresse</label><input class="in" id="tstreet" value="${esc(v.s)}" autocomplete="off">`:''}
- <label class="f">Gerichte</label><div class="cats">${MENU.map(([c],i)=>`<button data-cat="${i}" aria-pressed="${tel.cat===i}">${esc(c)}</button>`).join('')}</div>
- <div class="pick">${L.map(i=>`<button class="${tel.c[i[0]]?'on':''}" data-add="${i[0]}" ${SO.includes(i[0])?'disabled title="Ausverkauft"':''}><span>${i[0]}. ${esc(i[1])}</span><b>${tel.c[i[0]]?tel.c[i[0]]+'×':eur(i[2])}</b></button>`).join('')}</div>
- ${Object.keys(tel.c).length?`<div class="basket">${Object.entries(tel.c).map(([n,q])=>`<span>${q}× ${esc(MI[n].name)}<button data-minus="${n}" aria-label="eins weniger">−</button></span>`).join('')}</div>`:''}
- <label class="f">Bezahlung</label><div class="seg"><label><input type="radio" name="tpay" value="bar" ${v.pay==='bar'?'checked':''}>Bar</label><label><input type="radio" name="tpay" value="karte" ${v.pay==='karte'?'checked':''}>Karte</label></div>
- <div class="err" id="terr"></div>`,`<button class="b" data-close>Abbrechen</button><button class="b pri" id="telsave">In die Küche, ${eur(sum)}</button>`);
- $('modal').scrollTop=sc;
-}
-function telSave(){
- const items=Object.entries(tel.c).map(([n,q])=>({q,name:`${n}. ${MI[n].name}`,extra:'',sum:q*MI[n].price}));
- const name=$('tname').value.trim(),phone=$('tphone').value.trim(),street=$('tstreet')?$('tstreet').value.trim():'',err=[];
- if(name.length<2)err.push('Name fehlt.');if(!items.length)err.push('Mindestens ein Gericht antippen.');if(tel.mode==='del'&&street.length<4)err.push('Adresse fehlt.');
- if(err.length){$('terr').textContent=err.join(' ');return}
- const sub=items.reduce((a,i)=>a+i.sum,0),fee=tel.mode==='del'?300:0,id='o'+Date.now();
- O.push({id,no:'T-'+(1000+Math.floor(Math.random()*9000)),t:Date.now(),src:'tel',mode:tel.mode,slot:'asap',name,phone:phone||'–',street,zone:'',items,sub,fee,total:sub+fee,pay:($('modal').querySelector('input[name=tpay]:checked')||{}).value||'bar',note:'',st:'zub',acc:Date.now(),eta:baseEta()});
- known.add(id);store();tel.c={};closeModal();view='kitchen';col='zub';render();toast('Telefonbestellung ist in der Küche.');
-}
-
 let known=new Set(O.map(o=>o.id));
 function arrived(){const fresh=O.filter(o=>!known.has(o.id));fresh.forEach(o=>known.add(o.id));const nw=fresh.filter(o=>o.st==='neu');if(nw.length){chime();col='neu';nw.forEach(o=>toast(`Neue Bestellung ${esc(o.no)}, ${(CH[o.src]||CH.app).l}, ${eur(o.total)}`))}}
 addEventListener('storage',e=>{if(e.key===KEY){O=load();arrived();render()}if(['roza-paused','roza-busy'].includes(e.key))render();if(e.key==='roza-soldout'){renderNav();if(view==='menu')renderMenu()}});
-function simulate(){const o=makeOrder(rnd(['app','app','app','wa','wa','lief','lief']),0);O.push(o);store();arrived();render()}
+function simulate(){const o=makeOrder(rnd(['app','app','app','wa','wa']),0);O.push(o);store();arrived();render()}
 let simT=null;
 function schedule(){clearTimeout(simT);if(!sim)return;simT=setTimeout(()=>{if(!paused())simulate();schedule()},50000+Math.random()*40000)}
 
@@ -784,7 +755,6 @@ $('app').addEventListener('click',e=>{
  if(e.target.closest('#shop,[data-tg=shop]'))toggleShop();
  if(e.target.closest('#busy,[data-tg=busy]'))toggleBusy();
  if(e.target.closest('#sound,#snd2')){snd=!snd;LS.set('roza-dash-sound',snd?'1':'0');renderTop();if(snd)chime()}
- if(e.target.closest('#phone')){tel.c={};tel.mode='pick';tel.cat=0;telRender()}
  if(e.target.closest('#alert')){view='kitchen';col='neu';SS.set('roza-dash-view',view);render()}
  const tb=e.target.closest('.nav');if(tb){view=tb.dataset.view;SS.set('roza-dash-view',view);render()}
  const mb=e.target.closest('#more');if(mb){const d=$('drop');d.hidden=!d.hidden;mb.setAttribute('aria-expanded',!d.hidden);return}
@@ -792,10 +762,10 @@ $('app').addEventListener('click',e=>{
  if(e.target.closest('#test')){$('drop').hidden=true;simulate()}
  if(e.target.closest('#sim')){sim=!sim;LS.set('roza-dash-sim',sim?'1':'0');schedule();renderTop()}
  if(e.target.closest('#reset')){$('drop').hidden=true;seed(true);known=new Set(O.map(o=>o.id));open=null;render();toast('Demo-Daten zurückgesetzt.')}
- if(e.target.closest('#theme')){const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';LS.set('roza-dash-theme2',d.dataset.theme);renderTop();if(view==='stats')renderStats()}
+ if(e.target.closest('#themeb')){const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';LS.set('roza-dash-theme3',d.dataset.theme);renderTop();if(view==='stats')renderStats()}
  if(e.target.closest('#logout')){SS.del('roza-dash-auth');location.reload()}
 });
-{const t=LS.get('roza-dash-theme2');if(t==='dark')document.documentElement.dataset.theme='dark'}
+{const t=LS.get('roza-dash-theme3');document.documentElement.dataset.theme=t==='light'?'light':'dark'}
 
 function start(){
  $('login').hidden=true;$('app').hidden=false;
