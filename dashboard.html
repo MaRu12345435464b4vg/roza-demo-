@@ -532,7 +532,7 @@ function tinfo(o){
 function ticket(o){
  const del=o.mode==='del',t=tinfo(o),e=etaPick[o.id]||baseEta();
  let act='';
- if(o.st==='neu')act=`<div class="step" title="Fertig in Minuten"><button data-eta="-5" aria-label="5 Minuten weniger">−</button><b>${e} Min</b><button data-eta="5" aria-label="5 Minuten mehr">+</button></div><button class="b pri" data-act="acc">Annehmen</button>`;
+ if(o.st==='neu')act=`<div class="step" title="Fertig in Minuten"><button data-eta="-5" aria-label="5 Minuten weniger">−</button><b>${e} Min</b><button data-eta="5" aria-label="5 Minuten mehr">+</button></div><button class="b white" data-act="acc">Annehmen</button>`;
  if(o.st==='zub')act=`<button class="ic" data-act="bon" title="Bon drucken">${IC.bon}</button><button class="b white" data-act="go">${del?'Fahrer ist los':'Abholbereit'}</button>`;
  if(o.st==='weg')act=`<button class="b ok" data-act="fin">${del?'Zugestellt':'Abgeholt'}</button>`;
  return `<article class="tk" data-id="${o.id}">
@@ -567,7 +567,7 @@ function drawer(){
  const steps=[['Eingang',hm(o.t)],['Angenommen',o.acc?hm(o.acc):''],[del?'Unterwegs':'Abholbereit',o.ready?hm(o.ready):''],['Fertig',o.fin&&o.st==='fertig'?hm(o.fin):'']];
  const reached={neu:1,zub:2,weg:3,fertig:4,abgelehnt:1}[o.st];
  let acts='';
- if(o.st==='neu')acts=`<button class="b big red" data-act="rej">Ablehnen</button><span class="grow"></span><div class="step"><button data-eta="-5" aria-label="5 Minuten weniger">−</button><b>${e} Min</b><button data-eta="5" aria-label="5 Minuten mehr">+</button></div><button class="b big pri" data-act="acc">Annehmen</button>`;
+ if(o.st==='neu')acts=`<button class="b big red" data-act="rej">Ablehnen</button><span class="grow"></span><div class="step"><button data-eta="-5" aria-label="5 Minuten weniger">−</button><b>${e} Min</b><button data-eta="5" aria-label="5 Minuten mehr">+</button></div><button class="b big white" data-act="acc">Annehmen</button>`;
  if(o.st==='zub')acts=`<button class="b big" data-act="bon">${IC.bon}Bon</button><span class="grow"></span><button class="b big white" data-act="go">${del?'Fahrer ist los':'Abholbereit'}</button>`;
  if(o.st==='weg')acts=`<button class="b big" data-act="bon">${IC.bon}Bon</button><span class="grow"></span><button class="b big ok" data-act="fin">${del?'Zugestellt':'Abgeholt'}</button>`;
  if(o.st==='fertig'||o.st==='abgelehnt')acts=`<button class="b big" data-act="bon">${IC.bon}Bon ansehen</button>`;
