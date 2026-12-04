@@ -6,7 +6,16 @@
 <meta name="theme-color" content="#120c0a">
 <link rel="icon" href="img/logo.png">
 <link rel="apple-touch-icon" href="img/logo.png">
-<title>ROZA Online bestellen</title>
+<title>ROZA Imbiss Hassfurt · Online bestellen</title>
+<meta name="description" content="ROZA Imbiss in Hassfurt online bestellen: Drehspieß, Dürüm, Lahmacun, Pizza, Pide und Pasta. Lieferung 12–20 Uhr, Abholung bis 22 Uhr, Bestellung per WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ROZA Imbiss Hassfurt · Online bestellen">
+<meta property="og:description" content="Drehspieß, Dürüm, Pizza, Pide und mehr. Lieferung 12–20 Uhr, Abholung bis 22 Uhr.">
+<meta property="og:image" content="https://roza-demo-vercel.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "ROZA Imbiss", "image": "https://roza-demo-vercel.vercel.app/img/og.jpg", "url": "https://roza-demo-vercel.vercel.app/", "telephone": "+49 9521 6229061", "address": {"@type": "PostalAddress", "streetAddress": "Hofheimer Str. 10", "postalCode": "97437", "addressLocality": "Haßfurt", "addressCountry": "DE"}, "servesCuisine": ["Döner", "Pizza", "Pide", "Lahmacun", "Pasta"], "priceRange": "€", "acceptsReservations": false, "hasMenu": "https://roza-demo-vercel.vercel.app/#beliebt", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "11:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "22:00"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -109,7 +118,7 @@ aside{position:sticky;top:120px;background:var(--panel);border:1px solid var(--l
 .line .ln{font-weight:700;font-size:14.5px;line-height:1.3}
 .line .lo{color:var(--mute);font-size:13px;line-height:1.35}
 .line .lp{font-weight:700;white-space:nowrap;font-size:14.5px}
-.edit{border:0;background:none;padding:2px 0;color:var(--amber);font-size:13px;font-weight:700}
+.edit{border:0;background:none;padding:8px 10px 8px 0;margin:-6px 0;color:var(--amber);font-size:13px;font-weight:700}
 .sum{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14.5px;margin-top:8px}
 .sum .t{font-weight:800;font-size:17px;padding-top:6px}
 .sum span:nth-child(even){text-align:right;white-space:nowrap}
@@ -258,23 +267,25 @@ const img=k=>`img/${k}.jpg?v=13`;
 
 /* menu from the printed flyer; last field = photo */
 const M=[
- {id:'drehspiess',t:'Drehspieß',s:'Hähnchen-Drehspieß nach Hausrezept',items:[[1,'Drehspieß im Fladenbrot','nach Hausrezept, Salat, Kraut, Zwiebeln, Tomaten und Sauce','7,00','doner'],[2,'Kinder Vegi im Brot','kleine Portion, vegetarisch','6,00','vegbrot'],[3,'Schnitzel im Brot','','7,00','schnitzbrot'],[4,'Nuggets im Brot','','7,00','nugbrot'],[5,'Pommes Box klein','mit Fleisch und Sauce','7,00','pbox'],[6,'Pommes Box groß','mit Fleisch, Salat und Sauce','9,50','pboxg'],[7,'Fleisch Box','nur mit Drehspieß und Sauce','8,00','fleischbox']]},
- {id:'duerum',t:'Dürüm',s:'im Rollteig',items:[[8,'Drehspieß Dürüm (Rolle)','nach Hausrezept, Salat, Kraut, Zwiebeln, Tomaten und Sauce','8,00','durum8'],[9,'Drehspieß Überbacken','mit Käse überbacken','9,50','durum9']]},
+ {id:'drehspiess',t:'Drehspieß',s:'Hähnchen-Drehspieß',items:[[1,'Drehspieß im Fladenbrot','nach Hausrezept, Salat, Kraut, Zwiebeln, Tomaten und Sauce','7,00','doner'],[2,'Kinder Vegi im Brot','','6,00','vegbrot'],[3,'Schnitzel im Brot','','7,00','schnitzbrot'],[4,'Nuggets im Brot','','7,00','nugbrot'],[5,'Pommes Box klein','mit Fleisch und Sauce','7,00','pbox'],[6,'Pommes Box groß','mit Fleisch, Salat und Sauce','9,50','pboxg'],[7,'Fleisch Box','nur mit Drehspieß und Sauce','8,00','fleischbox']]},
+ {id:'duerum',t:'Dürüm',s:'im Rollteig',items:[[8,'Drehspieß Dürüm (Rolle)','nach Hausrezept, Salat, Kraut, Zwiebeln, Tomaten und Sauce','8,00','durum8'],[9,'Drehspieß Überbacken','','9,50','durum9']]},
  {id:'lahmacun',t:'Lahmacun',items:[[10,'Lahmacun mit Salat','','8,50','lahmacun'],[11,'Lahmacun mit Drehspieß','','9,00','lahm2'],[12,'Lahmacun mit Falafel','','9,00','lahm2']]},
- {id:'halloumi',t:'Halloumi',items:[[13,'Halloumi im Fladenbrot','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce','7,00','hallsand'],[14,'Halloumi im Yufka','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce','8,00','falwrap'],[15,'Halloumi Box','mit Pommes oder Reis oder Salat','7,00','cheese'],[16,'Halloumi Teller','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce','13,00','cheese']]},
+ {id:'halloumi',t:'Halloumi',items:[[13,'Halloumi im Fladenbrot','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce','7,00','hallsand'],[14,'Halloumi im Yufka','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce','8,00','falwrap'],[15,'Halloumi Box','mit Pommes oder Reis oder Salat','7,00','cheese'],[16,'Halloumi Teller','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce, Pommes oder Knoblauchkartoffeln oder Brot','13,00','cheese']]},
  {id:'vegetarisch',t:'Vegetarisch',items:[[17,'Vegi im Brot','','6,50','vegbrot'],[18,'Kinder Vegi im Brot','','5,50','vegbrot'],[19,'Vegi Dürüm (Rolle)','','7,00','falwrap']]},
- {id:'falafel',t:'Falafel',items:[[20,'Falafel im Brot','Kichererbsenbällchen mit Kräutern, Salat, Kraut, Zwiebeln, Tomaten und Sauce','7,00','falwrap'],[21,'Falafel Rolle','','8,00','falwrap'],[22,'Falafel Teller','mit Pommes oder Knoblauchkartoffeln','13,00','falteller'],[23,'6er Falafel','','5,50','falafel'],[24,'Kartoffel Teller','mit Falafel, Pommes oder Knoblauchkartoffeln','9,00','kartoffel']]},
- {id:'teller',t:'Box & Teller',items:[[28,'Drehspieß Teller','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce','13,00','dteller'],[29,'Nugget Teller','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce','13,00','nuggets'],[30,'Fleisch und Calamari Teller','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce','15,00','fleischcal'],[31,'Pomm Nuggets Box','mit Sauce','7,00','nuggets'],[32,'Schnitzel Teller','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce','13,00','schnitzteller'],[33,'Calamari Teller','mit Salat und Sauce','13,00','calteller'],[34,'Calamari Portion','mit Sauce','9,50','calamari']]},
- {id:'salat',t:'Salat',s:'Klein oder groß',items:[[35,'Falafel Salat','Tomaten, Gurken, Salat, Kraut, Zwiebeln und Sauce',['7,00','9,50'],'salad'],[36,'Thunfisch Salat','Tomaten, Gurken, Salat, Kraut, Zwiebeln und Sauce',['7,00','9,50'],'tuna'],[37,'Drehspieß Salat','Tomaten, Gurken, Salat, Kraut, Zwiebeln und Sauce',['7,00','9,50'],'salad'],[38,'Nuggets Salat','Tomaten, Gurken, Salat, Kraut, Zwiebeln und Sauce',['7,00','9,50'],'salad'],[39,'Calamari Salat','Tomaten, Gurken, Salat, Kraut, Zwiebeln und Sauce',['7,00','9,50'],'calteller'],[40,'Gemischter Salat','Tomaten, Gurken, Salat, Kraut, Zwiebeln, Oliven und Sauce',['6,00','8,00'],'salad'],[41,'Halloumi Salat','Tomaten, Gurken, Salat, Kraut, Zwiebeln, Oliven und Sauce',['7,00','9,50'],'cheese']]},
- {id:'pide',t:'Pide',s:'Türkisches Schiffchen aus dem Ofen',items:[[42,'Pide Käse','','8,00','pide'],[43,'Pide Spinat & Käse','','10,00','spinpide'],[44,'Pide Hackfleisch & Käse','','11,00','kiymapide'],[45,'Pide Drehspieß & Käse','','12,00','dpide'],[46,'Pide Thunfisch & Käse','','11,00','pide'],[47,'Pide Vegi & Käse','Oliven, Pilze, Paprika, Zwiebeln','11,00','spinpide'],[48,'Pide Sucuk','','11,00','sucukpide'],[49,'Pide Salami','','9,00','sucukpide'],[50,'Pide Schinken','','8,00','pide']]},
- {id:'pizza',t:'Pizza',s:'Alle Pizzen 30 cm, mit Tomaten und Käse',items:[[51,'Pizza Margherita','','8,00','p51'],[52,'Pizza Salami','','10,00','p52'],[53,'Pizza Schinken','Putenschinken','10,00','p53'],[54,'Pizza Funghi','mit Pilzen','10,00','p54'],[55,'Pizza Thunfisch','','11,00','p55'],[56,'Pizza Sucuk','mit Knoblauchwurst, Paprika, Pilze','12,00','p56'],[57,'Pizza Spezial','mit Salami, Schinken, Pilze, Peperoni','12,00','p57'],[58,'Pizza Vegi','mit Oliven, Pilzen, Paprika, Zwiebeln','11,00','p58'],[59,'Pizza Schinken & Salami','','11,00','p59'],[60,'Pizza Drehspieß','mit Zwiebeln','11,00','p60'],[61,'Pizza Drehspieß Spezial','mit Peperoni, Paprika, Zwiebeln','13,00','p61'],[62,'Pizza Rustica','mit Salami, Schinken, Pilze','11,00','p62'],[63,'Pizza Peperoniwurst','','11,00','p63'],[64,'Pizza Brot','','7,00','p64'],[65,'Drehspieß Calzone','mit Salat, Zwiebeln, Kraut, Sauce','11,00','p65'],[66,'Vegi Calzone','mit Käse, Salat, Zwiebeln, Pilze, Paprika, Peperoni','11,00','p66'],[67,'Pizza Spinat','','10,00','p67'],[68,'Pizza Chicken','','12,00','p68'],[69,'Familien Pizza','groß für die ganze Familie, Zutaten nach Wahl','27,50','blech']]},
- {id:'pasta',t:'Pasta',items:[[70,'Pasta Napoli','mit Tomatensoße','8,50','napoli'],[71,'Pasta Carbonara','Sahnesoße, Putenschinken, Käse, Ei','9,50','pasta'],[72,'Pasta Broccoli','mit Sahnesoße, Broccoli und Käse','9,50','broccoli'],[73,"Pasta Roza's",'mit Broccoli, Schinken, Pilzen, Sahnesoße','10,50','broccoli'],[74,'Pasta Drehspieß','mit Sahne- oder Tomatensoße','11,50','penne2'],[75,'Pasta Chicken','mit Hähnchenstreifen, Sahnesoße','11,50','penne'],[76,'Pasta Spinat','mit Sahnesoße','10,00','spinatpasta']]},
+ {id:'falafel',t:'Falafel',items:[[20,'Falafel im Brot','Frittierte Kichererbsenbällchen mit Kräutern und Gewürzen, mit Salat, Kraut, Zwiebeln, Tomaten und Sauce','7,00','falwrap'],[21,'Falafel Rolle','','8,00','falwrap'],[22,'Falafel Teller','mit Pommes oder Knoblauchkartoffeln','13,00','falteller'],[23,'6er Falafel','','5,50','falafel'],[24,'Kartoffel Teller','mit Falafel, Pommes oder Knoblauchkartoffeln','9,00','kartoffel']]},
  {id:'extras',t:'Extras',items:[[25,'Pommes Portion','','4,00','fries'],[26,'Knoblauchkartoffeln','','5,00','kartoffel'],[27,'6er Chicken Nuggets','','5,50','nuggets']]},
- {id:'getraenke',t:'Getränke',items:[[77,'Coca-Cola, Zero oder Fanta','0,33 l Dose','2,00','cola'],[78,'Sprite, Mezzo Mix oder Uludağ','0,33 l Dose','2,00','fanta'],[79,'Mineralwasser','0,5 l','1,50','water'],[80,'Durstlöscher','0,5 l','2,00','icetea'],[81,'Ayran','0,25 l','1,50','ayran'],[82,'Red Bull','0,25 l Dose','3,00','energy'],[83,'Bier','0,5 l','3,00','beer']]}
+ {id:'teller',t:'Box & Teller',items:[[28,'Drehspieß Teller','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce, Pommes oder Knoblauchkartoffeln oder Brot','13,00','dteller'],[29,'Nugget Teller','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce, Pommes oder Knoblauchkartoffeln','13,00','nuggets'],[30,'Fleisch und Calamari Teller','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce','15,00','fleischcal'],[31,'Pomm Nuggets Box','mit Sauce','7,00','nuggets'],[32,'Schnitzel Teller','mit Salat, Kraut, Zwiebeln, Tomaten und Sauce, Pommes oder Knoblauchkartoffeln','13,00','schnitzteller'],[33,'Calamari Teller','mit Salat und Sauce, Pommes oder Knoblauchkartoffeln','13,00','calteller'],[34,'Calamari Portion','mit Sauce','9,50','calamari']]},
+ {id:'salat',t:'Salat',s:'Klein oder groß',items:[[35,'Falafel Salat','Tomaten, Gurken und Salat, Kraut, Zwiebeln und Sauce',['7,00','9,50'],'salad'],[36,'Thunfisch Salat','Tomaten, Gurken und Salat, Kraut, Zwiebeln und Sauce',['7,00','9,50'],'tuna'],[37,'Drehspieß Salat','Tomaten, Gurken und Salat, Kraut, Zwiebeln und Sauce',['7,00','9,50'],'salad'],[38,'Nuggets Salat','Tomaten, Gurken und Salat, Kraut, Zwiebeln und Sauce',['7,00','9,50'],'salad'],[39,'Calamari Salat','Tomaten, Gurken und Salat, Kraut, Zwiebeln und Sauce',['7,00','9,50'],'calteller'],[40,'Gemischter Salat','Tomaten, Gurken und Salat, Kraut, Zwiebeln, Oliven und Sauce',['6,00','8,00'],'salad'],[41,'Halloumi Salat','Tomaten, Gurken und Salat, Kraut, Zwiebeln, Oliven und Sauce',['7,00','9,50'],'cheese']]},
+ {id:'pide',t:'Pide',s:'Extra Ei + 1,00 €',items:[[42,'Pide Käse','','8,00','pide'],[43,'Pide Spinat & Käse','','10,00','spinpide'],[44,'Pide Hackfleisch & Käse','','11,00','kiymapide'],[45,'Pide Drehspieß & Käse','','12,00','dpide'],[46,'Pide Thunfisch & Käse','','11,00','pide'],[47,'Pide Vegi & Käse','Oliven, Pilzen, Paprika, Zwiebeln','11,00','spinpide'],[48,'Pide Sucuk','','11,00','sucukpide'],[49,'Pide Salami','','9,00','sucukpide'],[50,'Pide Schinken','','8,00','pide']]},
+ {id:'pizza',t:'Pizza',s:'Alle Pizzen 30 cm, mit Tomaten und Käse',items:[[51,'Margherita','','8,00','p51'],[52,'Salami','','10,00','p52'],[53,'Schinken','Putenschinken','10,00','p53'],[54,'Funghi','mit Pilzen','10,00','p54'],[55,'Thunfisch','','11,00','p55'],[56,'Sucuk','mit Knoblauchwurst, Paprika, Pilze','12,00','p56'],[57,'Spezial','mit Salami, Schinken, Pilze, Peperoni','12,00','p57'],[58,'Vegi','mit Oliven, Pilzen, Paprika, Zwiebeln','11,00','p58'],[59,'Schinken & Salami','','11,00','p59'],[60,'Drehspieß','mit Zwiebeln','11,00','p60'],[61,'Drehspieß Spezial','mit Peperoni, Paprika, Zwiebeln','13,00','p61'],[62,'Rustica','mit Salami, Schinken, Pilze','11,00','p62'],[63,'Peperoniwurst','','11,00','p63'],[64,'Pizza Brot','','7,00','p64'],[65,'Drehspieß Calzone','mit Salat, Zwiebeln, Kraut, Sauce','11,00','p65'],[66,'Vegi Calzone','mit Käse, Salat, Zwiebeln, Pilze, Paprika, Peperoni','11,00','p66'],[67,'Spinat','','10,00','p67'],[68,'Chicken','','12,00','p68'],[69,'Familien Pizza','jede weitere Zutat + 2,50 €','27,50','blech']]},
+ {id:'pasta',t:'Pasta',items:[[70,'Napoli','mit Tomatensoße','8,50','napoli'],[71,'Carbonara','Sahnesoße, Putenschinken, Käse, Ei','9,50','pasta'],[72,'Broccoli','mit Sahnesoße, Broccoli und Käse','9,50','broccoli'],[73,"Roza's",'mit Broccoli, Schinken, Pilzen, Sahnesoße','10,50','broccoli'],[74,'Drehspieß','mit Sahne- oder Tomatensoße','11,50','penne2'],[75,'Chicken','mit Hähnchenstreifen, Sahnesoße','11,50','penne'],[76,'Spinat','mit Sahnesoße','10,00','spinatpasta']]},
+ {id:'getraenke',t:'Getränke',items:[[77,'Coca-Cola, Zero oder Fanta','0,33 l','2,00','cola'],[78,'Sprite, Mezzo oder Uludağ','0,33 l','2,00','fanta'],[79,'Mineralwasser','0,5 l','1,50','water'],[80,'Durstlöscher','0,5 l','2,00','icetea'],[81,'Ayran','0,25 l','1,50','ayran'],[82,'Red Bull','0,25 l','3,00','energy'],[83,'Bier','0,5 l','3,00','beer']]}
 ];
 const HOT=[1,8,28,45,60,69];
 const ITEMS={};
 M.forEach(c=>c.items.forEach(([n,name,desc,p,art])=>{ITEMS[n]={n,name,desc,cat:c.id,art,price:Array.isArray(p)?p.map(P):[P(p)]}}));
+/* flyer names stay 1:1 inside their section; outside it (Beliebt, cart, order) pizza and pasta get their kind in front */
+const full=it=>(it.cat==='pizza'&&!/pizza|calzone/i.test(it.name)?'Pizza ':it.cat==='pasta'?'Pasta ':'')+it.name;
 const tile=k=>`<img class="tile" src="${img(k)}" alt="" loading="lazy" width="104" height="104">`;
 
 const SAUCE={k:'Sauce',one:1,c:[['Hausrezept',0],['Scharf',0],['Knoblauch',0],['Ohne Sauce',0]]};
@@ -384,11 +395,11 @@ function menu(){
  const SO=soldOut();
  const v=$('q').value.trim().toLowerCase();
  const inCart={};S.cart.forEach(l=>inCart[l.n]=(inCart[l.n]||0)+l.q);
- const card=it=>SO.includes(it.n)?`<div class="card so" aria-disabled="true"><span><span class="nm"><i>${it.n}.</i>${esc(it.name)}</span>${it.desc?`<span class="ds">${esc(it.desc)}</span>`:''}<span class="pr">Heute ausverkauft</span></span>${tile(it.art)}</div>`:`<button class="card" data-n="${it.n}">${inCart[it.n]?`<span class="cnt">${inCart[it.n]}×</span>`:''}<span><span class="nm"><i>${it.n}.</i>${esc(it.name)}${HOT.includes(it.n)?'<span class="hot">Beliebt</span>':''}</span>${it.desc?`<span class="ds">${esc(it.desc)}</span>`:''}<span class="pr">${it.price.length>1?'ab ':''}${eur(it.price[0])}</span></span>${tile(it.art)}<span class="plus" aria-hidden="true">+</span></button>`;
- const match=it=>!v||String(it.n)===v||(it.name+' '+it.desc).toLowerCase().includes(v);
+ const card=(it,f)=>{const nm=f?full(it):it.name;return SO.includes(it.n)?`<div class="card so" aria-disabled="true"><span><span class="nm"><i>${it.n}.</i>${esc(nm)}</span>${it.desc?`<span class="ds">${esc(it.desc)}</span>`:''}<span class="pr">Heute ausverkauft</span></span>${tile(it.art)}</div>`:`<button class="card" data-n="${it.n}">${inCart[it.n]?`<span class="cnt">${inCart[it.n]}×</span>`:''}<span><span class="nm"><i>${it.n}.</i>${esc(nm)}${HOT.includes(it.n)?'<span class="hot">Beliebt</span>':''}</span>${it.desc?`<span class="ds">${esc(it.desc)}</span>`:''}<span class="pr">${it.price.length>1?'ab ':''}${eur(it.price[0])}</span></span>${tile(it.art)}<span class="plus" aria-hidden="true">+</span></button>`};
+ const match=it=>!v||String(it.n)===v||(full(it)+' '+it.desc).toLowerCase().includes(v);
  let html='';
- if(!v)html+=`<section id="beliebt"><h2>Beliebt</h2><p class="sub">Was in Hassfurt am meisten bestellt wird</p><div class="grid">${HOT.map(n=>card(ITEMS[n])).join('')}</div></section>`;
- M.forEach(c=>{const its=c.items.map(i=>ITEMS[i[0]]).filter(match);if(its.length)html+=`<section id="${c.id}"><h2>${esc(c.t)}<small>${its.length} ${c.id==='getraenke'?'Getränke':'Gerichte'}</small></h2>${c.s?`<p class="sub">${esc(c.s)}</p>`:''}<div class="grid">${its.map(card).join('')}</div></section>`});
+ if(!v)html+=`<section id="beliebt"><h2>Beliebt</h2><p class="sub">Was in Hassfurt am meisten bestellt wird</p><div class="grid">${HOT.map(n=>card(ITEMS[n],1)).join('')}</div></section>`;
+ M.forEach(c=>{const its=c.items.map(i=>ITEMS[i[0]]).filter(match);if(its.length)html+=`<section id="${c.id}"><h2>${esc(c.t)}<small>${its.length} ${c.id==='getraenke'?'Getränke':'Gerichte'}</small></h2>${c.s?`<p class="sub">${esc(c.s)}</p>`:''}<div class="grid">${its.map(it=>card(it)).join('')}</div></section>`});
  $('menu').innerHTML=html||'<p class="none">Nichts gefunden. Versuch es mit einem anderen Wort oder der Nummer vom Flyer.</p>';
  $('chips').innerHTML=(v?[]:[{id:'beliebt',t:'Beliebt'}]).concat(M).map(c=>`<a href="#${c.id}">${esc(c.t)}</a>`).join('');
 }
@@ -402,7 +413,7 @@ function openDish(n,edit){
 function drawDish(){
  const it=ITEMS[mod.n],g=opts(it),price=unit({n:mod.n,sel:mod.sel})*mod.q;
  $('modal').innerHTML=`<div class="mimg"><img src="${img(it.art)}" alt=""><button class="x" aria-label="Schließen">✕</button></div>
- <div class="mh"><h3 id="mtitle">${esc(it.name)}</h3><p>Nr. ${it.n}${it.desc?' · '+esc(it.desc):''}</p></div>
+ <div class="mh"><h3 id="mtitle">${esc(full(it))}</h3><p>Nr. ${it.n}${it.desc?' · '+esc(it.desc):''}</p></div>
  <div class="mb">${g.map((gr,gi)=>`<div class="gh"><span>${gr.k}</span><small>${gr.one?'Bitte wählen':(gr.hint||'optional')}</small></div><div class="seg">${gr.c.map(([t,d],ci)=>`<label class="opt"><input type="${gr.one?'radio':'checkbox'}" name="g${gi}" data-g="${gi}" data-c="${ci}" ${(mod.sel[gi]||[]).includes(ci)?'checked':''}>${esc(t)}${d?`<em>+ ${eur(d)}</em>`:''}</label>`).join('')}</div>`).join('')}
  <label class="f" for="dnote">Anmerkung für die Küche</label><input class="in" id="dnote" maxlength="80" placeholder="z. B. extra scharf, gut durch" value="${esc(mod.note)}"></div>
  <div class="mf"><div class="qty"><button data-d="-1" aria-label="Weniger">−</button><b>${mod.q}</b><button data-d="1" aria-label="Mehr">+</button></div><button class="cta" id="addbtn"><span>${mod.edit!=null?'Speichern':'Hinzufügen'}</span><span>${eur(price)}</span></button></div>`;
@@ -410,7 +421,7 @@ function drawDish(){
 function fly(k){
  if(RM)return;const src=$('modal').querySelector('.mimg img');if(!src)return;
  const target=innerWidth<=960?$('mopen'):$('cart');const a=src.getBoundingClientRect(),b=target.getBoundingClientRect();
- const f=document.createElement('img');f.src=img(k);f.className='fly';f.style.left=(a.left+a.width/2-32)+'px';f.style.top=(a.top+a.height/2-32)+'px';document.body.appendChild(f);
+ const f=document.createElement('img');f.alt='';f.src=img(k);f.className='fly';f.style.left=(a.left+a.width/2-32)+'px';f.style.top=(a.top+a.height/2-32)+'px';document.body.appendChild(f);
  const dx=b.left+Math.min(b.width/2,60)-(a.left+a.width/2),dy=b.top+20-(a.top+a.height/2);
  const an=f.animate([{transform:'translate(0,0) scale(1.4)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-80}px) scale(1)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3)`,opacity:.3}],{duration:650,easing:'cubic-bezier(.5,0,.3,1)'});an.onfinish=()=>f.remove();
 }
@@ -442,8 +453,8 @@ function minHtml(){
  return `<div class="minbar">${s>=need?`Mindestbestellwert ${z?'für '+esc(z.t)+' ':''}erreicht`:`Noch ${eur(need-s)} bis zum Mindestbestellwert ${z?'für '+esc(z.t):'(Innenstadt 25 €)'}`}<div class="track"><i style="width:${pct}%"></i></div></div>`;
 }
 function cartView(){
- if(!S.cart.length){$('cbody').innerHTML=`<div class="empty"><img src="${img('dteller')}" alt=""><p><b>Noch leer.</b><br>Tipp auf ein Gericht, um es hinzuzufügen.</p></div>`;$('cfoot').innerHTML='';return}
- $('cbody').innerHTML=S.cart.map((l,i)=>{const it=ITEMS[l.n],d=desc(l);return `<div class="line"><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Weniger">−</button><b>${l.q}</b><button data-q="${i}" data-d="1" aria-label="Mehr">+</button></div><div><div class="ln">${it.n}. ${esc(it.name)}</div>${d?`<div class="lo">${esc(d)}</div>`:''}<button class="edit" data-edit="${i}">Ändern</button></div><div class="lp">${eur(unit(l)*l.q)}</div></div>`}).join('')+minHtml()+sums();
+ if(!S.cart.length){$('cbody').innerHTML=`<div class="empty"><img src="${img('dteller')}" alt=""><p><b>Noch leer.</b><br>Tippe auf ein Gericht, um es hinzuzufügen.</p></div>`;$('cfoot').innerHTML='';return}
+ $('cbody').innerHTML=S.cart.map((l,i)=>{const it=ITEMS[l.n],d=desc(l);return `<div class="line"><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Weniger">−</button><b>${l.q}</b><button data-q="${i}" data-d="1" aria-label="Mehr">+</button></div><div><div class="ln">${it.n}. ${esc(full(it))}</div>${d?`<div class="lo">${esc(d)}</div>`:''}<button class="edit" data-edit="${i}">Ändern</button></div><div class="lp">${eur(unit(l)*l.q)}</div></div>`}).join('')+minHtml()+sums();
  const ok=S.mode==='pick'||sub()>=minNeed();
  $('cfoot').innerHTML=`<button class="cta" id="next" ${ok?'':'disabled'}><span>Weiter zur Bestellung</span><span>${eur(sub()+fee())}</span></button>`;
 }
@@ -475,7 +486,7 @@ function pushOrder(){
  try{
   const a=JSON.parse(localStorage.getItem(OKEY)||'[]'),z=zone();
   a.push({id:S.oid,no:S.orderNo,t:Date.now(),src:'app',mode:S.mode,slot:S.slot,name:S.name,phone:S.phone,street:S.mode==='del'?S.street:'',zone:S.mode==='del'&&z?z.t:'',
-   items:S.cart.map(l=>{const it=ITEMS[l.n];return{q:l.q,name:it.n+'. '+it.name,extra:desc(l),sum:unit(l)*l.q}}),sub:sub(),fee:fee(),total:sub()+fee(),pay:S.pay,note:S.note,st:'neu'});
+   items:S.cart.map(l=>{const it=ITEMS[l.n];return{q:l.q,name:it.n+'. '+full(it),extra:desc(l),sum:unit(l)*l.q}}),sub:sub(),fee:fee(),total:sub()+fee(),pay:S.pay,note:S.note,st:'neu'});
   localStorage.setItem(OKEY,JSON.stringify(a.slice(-120)));
  }catch(e){}
 }
@@ -489,7 +500,7 @@ addEventListener('storage',e=>{
  const sc=$('cbody').scrollTop;doneView();$('cbody').scrollTop=sc;
 });
 function msg(){
- const z=zone(),lines=S.cart.map(l=>{const it=ITEMS[l.n],d=desc(l);return `${l.q}× ${it.n}. ${it.name}${d?' ('+d+')':''} – ${eur(unit(l)*l.q)}`});
+ const z=zone(),lines=S.cart.map(l=>{const it=ITEMS[l.n],d=desc(l);return `${l.q}× ${it.n}. ${full(it)}${d?' ('+d+')':''} – ${eur(unit(l)*l.q)}`});
  return [`*Neue Bestellung ROZA* ${S.orderNo}`,S.mode==='del'?`🛵 Lieferung · ${z?z.t:''}`:'🥡 Abholung',`Zeit: ${S.slot==='asap'?'so schnell wie möglich':S.slot}`,'',...lines,'',`Zwischensumme: ${eur(sub())}`,...(S.mode==='del'?[`Lieferkosten: ${eur(FEE)}`]:[]),`*Gesamt: ${eur(sub()+fee())}*`,`Zahlung: ${S.pay==='bar'?'Bar':S.pay==='online'?'Online bezahlt (reserviert)':'Karte'}`,'',`Name: ${S.name}`,`Tel: ${S.phone}`,...(S.mode==='del'?[`Adresse: ${S.street}`]:[]),...(S.note?[`Anmerkung: ${S.note}`]:[])].join('\n');
 }
 function doneView(){
