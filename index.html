@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120c0a">
 <link rel="icon" href="img/logo.png">
-<link rel="apple-touch-icon" href="img/app-shop-180.png">
+<link rel="apple-touch-icon" href="img/app-shop2-180.png">
 <link rel="manifest" href="shop.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -150,6 +150,9 @@ label.f{display:block;font-size:13.5px;font-weight:700;margin:12px 0 4px}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:50;display:grid;place-items:center;padding:16px;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
 .modal{background:var(--panel);border:1px solid var(--line);border-radius:20px;width:min(540px,100%);max-height:min(90vh,780px);display:flex;flex-direction:column;overflow:hidden;animation:up .25s ease}
+@keyframes sheetup{from{transform:translateY(100%)}}
+button,.big{-webkit-tap-highlight-color:transparent}
+button:active,.big:active{transform:scale(.97);transition:transform .08s}
 @keyframes up{from{transform:translateY(24px);opacity:0}}
 .mimg{position:relative;height:190px;flex:none}
 .mimg img{width:100%;height:100%;object-fit:cover;display:block}
@@ -194,19 +197,23 @@ footer summary{cursor:pointer;color:var(--ink);font-weight:700}
  .layout{grid-template-columns:minmax(0,1fr)}
  aside{position:fixed;inset:0;border-radius:0;max-height:none;z-index:40;border:0;margin:0}
  aside[data-open=false]{display:none}
+ aside[data-open=true]{animation:sheetup .32s cubic-bezier(.2,.8,.2,1)}
  .ah .x{display:block}
  .mobile{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(18,12,10,.96) 30%)}
 }
 @media(max-width:760px){
- .hero{min-height:0;padding-top:calc(env(safe-area-inset-top,0px) + 34px);padding-bottom:34px}
+ .hero{min-height:min(76svh,640px);padding-top:calc(env(safe-area-inset-top,0px) + 34px);padding-bottom:34px}
  .hbg{--ox:33}
- .eyebrow{font-size:11.5px;letter-spacing:.18em;margin-top:16px}
+ .eyebrow{font-size:10px;letter-spacing:.18em;margin-top:12px}
  .eyebrow::before,.eyebrow::after{width:22px}
- h1{font-size:clamp(28px,8.6vw,46px);margin:12px 0 14px}
- .ctas{margin-top:24px;width:100%}
- .ctas{flex-direction:column;gap:10px}
- .big{padding:15px 20px;font-size:16px;justify-content:center}
- .facts{gap:6px 16px;margin-top:22px;font-size:13.5px}
+ .logo{width:60px}
+ h1{font-size:clamp(24px,7.2vw,34px);margin:10px 0 10px}
+ .lead{font-size:14px;max-width:26em;color:#dccfc2}
+ .hbg::after{background:radial-gradient(70% 45% at 50% 50%,rgba(13,8,6,.6),rgba(13,8,6,.3) 65%,rgba(13,8,6,.1)),linear-gradient(180deg,rgba(13,8,6,.55),transparent 22%,transparent 70%,var(--bg))}
+ .ctas{margin-top:18px;width:100%;max-width:330px}
+ .ctas{flex-direction:column;gap:8px}
+ .big{padding:11px 18px;font-size:14.5px;border-radius:12px;justify-content:center}
+ .facts{gap:4px 14px;margin-top:16px;font-size:12.5px}
  .modeinfo{order:3;flex-basis:100%}
  .search{max-width:none}
  .card{grid-template-columns:minmax(0,1fr) 92px}
@@ -440,7 +447,7 @@ $('modal').addEventListener('click',e=>{
   if(mod.edit!=null)S.cart[mod.edit]=line;
   else{const key=JSON.stringify([line.n,line.sel,line.note]);const ex=S.cart.find(l=>JSON.stringify([l.n,l.sel,l.note])===key);ex?ex.q+=line.q:S.cart.push(line)}
   if(S.step==='done')S.step='cart';
-  if(mod.edit==null)fly(ITEMS[mod.n].art);
+  if(mod.edit==null){fly(ITEMS[mod.n].art);if(!RM&&navigator.vibrate)navigator.vibrate(12)}
   closeDish();save();render();bump();
  }
 });
