@@ -90,6 +90,10 @@ h2 small{font:600 14px "Open Sans",sans-serif;color:var(--mute)}
 .card .cnt{position:absolute;left:-6px;top:-6px;background:var(--orange);color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:1px 7px}
 .hot{display:inline-block;background:rgba(255,106,26,.14);color:var(--amber);border:1px solid rgba(255,106,26,.45);font-size:11px;font-weight:800;border-radius:99px;padding:0 7px;margin-left:6px;vertical-align:2px}
 .none{color:var(--mute);padding:24px 0}
+.card.so{opacity:.5;cursor:not-allowed;filter:grayscale(.7)}
+.card.so:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.card.so .pr{color:var(--mute);font-weight:700;font-size:14px}
+.busy{display:inline-block;margin-left:6px;color:var(--gold);font-weight:700}
 aside{position:sticky;top:120px;background:var(--panel);border:1px solid var(--line);border-radius:18px;max-height:calc(100vh - 140px);display:flex;flex-direction:column;overflow:hidden;margin-top:30px}
 .ah{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
 .ah h3{margin:0;font:400 20px "Alfa Slab One",serif}
@@ -372,12 +376,15 @@ function head(){
  const I=nowInfo();
  $('openstate').innerHTML=I.isOpen?'<span class="dot"></span><b>Jetzt geöffnet</b> · bis 22 Uhr':'<span class="dot off"></span><b>Gerade geschlossen</b> · Vorbestellen möglich';
  $('m-del').setAttribute('aria-pressed',S.mode==='del');$('m-pick').setAttribute('aria-pressed',S.mode==='pick');
- $('modeinfo').innerHTML=S.mode==='del'?'Lieferung 12–20 Uhr · ab 25 € · <b>3 € Lieferkosten</b>':'Abholung in der Hofheimer Str. 10 · <b>keine Lieferkosten</b>';
+ $('modeinfo').innerHTML=(S.mode==='del'?'Lieferung 12–20 Uhr · ab 25 € · <b>3 € Lieferkosten</b>':'Abholung in der Hofheimer Str. 10 · <b>keine Lieferkosten</b>')+(isBusy()?'<span class="busy">· Gerade viel los, ca. 15 Min. länger</span>':'');
 }
+const soldOut=()=>{try{const a=JSON.parse(localStorage.getItem('roza-soldout')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const isBusy=()=>{try{return localStorage.getItem('roza-busy')==='1'}catch(e){return false}};
 function menu(){
+ const SO=soldOut();
  const v=$('q').value.trim().toLowerCase();
  const inCart={};S.cart.forEach(l=>inCart[l.n]=(inCart[l.n]||0)+l.q);
- const card=it=>`<button class="card" data-n="${it.n}">${inCart[it.n]?`<span class="cnt">${inCart[it.n]}×</span>`:''}<span><span class="nm"><i>${it.n}.</i>${esc(it.name)}${HOT.includes(it.n)?'<span class="hot">Beliebt</span>':''}</span>${it.desc?`<span class="ds">${esc(it.desc)}</span>`:''}<span class="pr">${it.price.length>1?'ab ':''}${eur(it.price[0])}</span></span>${tile(it.art)}<span class="plus" aria-hidden="true">+</span></button>`;
+ const card=it=>SO.includes(it.n)?`<div class="card so" aria-disabled="true"><span><span class="nm"><i>${it.n}.</i>${esc(it.name)}</span>${it.desc?`<span class="ds">${esc(it.desc)}</span>`:''}<span class="pr">Heute ausverkauft</span></span>${tile(it.art)}</div>`:`<button class="card" data-n="${it.n}">${inCart[it.n]?`<span class="cnt">${inCart[it.n]}×</span>`:''}<span><span class="nm"><i>${it.n}.</i>${esc(it.name)}${HOT.includes(it.n)?'<span class="hot">Beliebt</span>':''}</span>${it.desc?`<span class="ds">${esc(it.desc)}</span>`:''}<span class="pr">${it.price.length>1?'ab ':''}${eur(it.price[0])}</span></span>${tile(it.art)}<span class="plus" aria-hidden="true">+</span></button>`;
  const match=it=>!v||String(it.n)===v||(it.name+' '+it.desc).toLowerCase().includes(v);
  let html='';
  if(!v)html+=`<section id="beliebt"><h2>Beliebt</h2><p class="sub">Was in Hassfurt am meisten bestellt wird</p><div class="grid">${HOT.map(n=>card(ITEMS[n])).join('')}</div></section>`;
@@ -473,6 +480,8 @@ function pushOrder(){
  }catch(e){}
 }
 addEventListener('storage',e=>{
+ if(e.key==='roza-soldout'){menu();return}
+ if(e.key==='roza-busy'){head();return}
  if(e.key!==OKEY||S.step!=='done'||!S.oid)return;
  let o=null;try{o=JSON.parse(e.newValue||'[]').find(x=>x.id===S.oid)}catch(x){}
  if(!o)return;clearInterval(timer);S.dash=o;
@@ -537,7 +546,7 @@ $('cart').addEventListener('change',e=>{const i=e.target;if(i.name==='zone'){rea
 $('cart').addEventListener('input',e=>{if(['street','name','phone'].includes(e.target.id)){S[e.target.id]=e.target.value.trim();save()}});
 function sheet(o){$('cart').dataset.open=o;document.body.style.overflow=o&&innerWidth<=960?'hidden':''}
 $('mopen').addEventListener('click',()=>sheet(true));
-$('menu').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openDish(+c.dataset.n)});
+$('menu').addEventListener('click',e=>{const c=e.target.closest('button.card');if(c)openDish(+c.dataset.n)});
 $('q').addEventListener('input',menu);
 const setMode=m=>{if(S.step==='details')readForm();S.mode=m;save();render()};
 $('m-del').addEventListener('click',()=>setMode('del'));
