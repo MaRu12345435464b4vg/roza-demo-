@@ -7,6 +7,12 @@
 <title>ROZA Küche</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="img/logo.png">
+<link rel="manifest" href="kueche.webmanifest">
+<link rel="apple-touch-icon" href="img/app-kueche-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ROZA Küche">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -405,7 +411,41 @@ table{width:100%;border-collapse:collapse}
  .chart text{font-size:20px}
  .donut{flex-direction:column;align-items:stretch}.donut svg{align-self:center}
 }
-@media (max-width:440px){.top .tt{display:none}.tmobile{margin-right:auto}}
+
+/* app feel on touch screens */
+html,body{overscroll-behavior:none}
+button,a,.nav,.tg,.mi{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tlogo{display:none}
+@media (max-width:760px){
+ .top{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px 10px;align-items:center}
+ .tlogo{display:block;width:34px;height:34px;object-fit:contain}
+ .top .tt{display:block;margin:0}.top .tt .sub{display:none}
+ .top h1{font-size:20px}
+ .top .ic{width:40px;height:40px;border-radius:12px}
+ .tmobile{display:none;grid-column:1/-1;margin:0;order:9}
+ body[data-view=kitchen] .tmobile{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .tmobile .tg{justify-content:center;height:40px;border-radius:12px}
+ .tmobile .tg .lb::after{content:""}
+ .b:active,.nav:active,.tg:active,.tk:active,.ic:active,.segs button:active{transform:scale(.97)}
+ .b,.nav,.tg,.ic,.tk{transition:transform .12s}
+ .alert{margin:8px 12px 0;border-radius:14px;padding:10px 14px}
+ .tools .segs{width:100%}.tools .segs button{flex:1;padding:0 4px;font-size:13px}
+ .tools .grow{display:none}
+ .tbl{border-radius:16px}
+ .tbl thead{display:none}
+ .tbl tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:12px 14px;border-top:1px solid var(--line)}
+ .tbl tbody tr:first-child{border-top:0}
+ .tbl table,.tbl tbody{display:block}
+ .tbl table td{padding:0!important;border:0!important;font-size:14px}
+ .tbl tbody tr::after{content:"";flex-basis:100%;order:3}
+ .tbl td:nth-child(2){order:1;font-size:15.5px}
+ .tbl td:nth-child(3){order:2}
+ .tbl td:nth-child(7){order:2;margin-left:auto;font-size:15.5px}
+ .tbl td:nth-child(1),.tbl td:nth-child(4){order:4;color:var(--mute)}
+ .tbl td:nth-child(5){order:4;display:block!important;color:var(--faint)}
+ .tbl td:nth-child(6){order:5;margin-left:auto}
+ .tbl td[colspan]{flex:1}
+}
 @media (max-width:340px){.tmobile .tg .lb{display:none}}
 @media print{body *{visibility:hidden}.bon,.bon *{visibility:visible}.bon{position:fixed;left:0;top:0;border:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -437,8 +477,9 @@ table{width:100%;border-collapse:collapse}
  </aside>
  <div class="main">
   <header class="top">
+   <img class="tlogo" src="img/logo.png" alt="">
    <div class="tt"><h1 id="ptitle">Küche</h1><div class="sub" id="psub"></div></div>
-   <div class="tmobile"><button class="tg" data-tg="shop" aria-pressed="true"><i></i><span class="lb">Online</span></button><button class="tg busy" data-tg="busy" aria-pressed="false"><i></i><span class="lb">+15</span></button></div>
+   <div class="tmobile"><button class="tg" data-tg="shop" aria-pressed="true"><i></i><span class="lb">Shop online</span></button><button class="tg busy" data-tg="busy" aria-pressed="false"><i></i><span class="lb">Viel los +15 Min</span></button></div>
    <div class="sum" id="sum"></div>
    <span class="clock" id="clock"></span>
    <button class="ic" id="themeb" title="Hell / Schwarz umschalten"></button>
@@ -626,7 +667,7 @@ function drawer(){
 
 function renderHistory(){
  const T=today().slice().sort((a,b)=>b.t-a.t);
- const F={alle:['Alle',()=>true],offen:['Offen',o=>['neu','zub','weg'].includes(o.st)],fertig:['Abgeschlossen',o=>o.st==='fertig'],abgelehnt:['Abgelehnt',o=>o.st==='abgelehnt']};
+ const F={alle:['Alle',()=>true],offen:['Offen',o=>['neu','zub','weg'].includes(o.st)],fertig:['Erledigt',o=>o.st==='fertig'],abgelehnt:['Abgelehnt',o=>o.st==='abgelehnt']};
  const q=hq.toLowerCase(),L=T.filter(F[hfil][1]).filter(o=>!q||(o.no+' '+o.name+' '+o.street).toLowerCase().includes(q));
  const had=document.activeElement&&document.activeElement.id==='hq';
  $('view').innerHTML=`<div class="page"><div class="wrap">
@@ -775,7 +816,7 @@ function renderTop(){
  $('sim').textContent='Bestellungen simulieren: '+(sim?'an':'aus');
  $('themeb').innerHTML=document.documentElement.dataset.theme==='dark'?IC.sun:IC.moon;
 }
-function renderView(){({kitchen:renderKitchen,hist:renderHistory,menu:renderMenu,stats:renderStats})[view]()}
+function renderView(){document.body.dataset.view=view;({kitchen:renderKitchen,hist:renderHistory,menu:renderMenu,stats:renderStats})[view]()}
 function render(){renderTop();renderNav();renderView();drawer()}
 
 function setSt(o,st,extra){Object.assign(o,{st},extra||{});store();render()}

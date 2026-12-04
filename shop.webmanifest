@@ -1,0 +1,29 @@
+{
+ "name": "ROZA Imbiss bestellen",
+ "short_name": "ROZA",
+ "lang": "de",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#120c0a",
+ "theme_color": "#120c0a",
+ "icons": [
+  {
+   "src": "img/app-shop-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/app-shop-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "img/app-shop-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
