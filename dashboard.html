@@ -12,18 +12,18 @@
 /* A till, not a landing page: dark sidebar, light working area, sentence-case labels, one red button per step.
    Ticket headers change colour with time like a kitchen display. */
 :root{color-scheme:light;
- --bg:#f6f2ed;--surface:#fff;--sunk:#fbf8f4;--line:#ede6dd;--line2:#ddd3c7;--ink:#2a1e14;--mute:#7a6b5e;--faint:#aa9b8d;
+ --bg:#fff;--surface:#fff;--sunk:#f5f6f8;--line:#e5e7eb;--line2:#d4d7dd;--ink:#1d1f23;--mute:#62666e;--faint:#9a9ea6;
  --brand:#ff7a00;--brand2:#eb6b00;--brandbg:#fff0e0;--gold:#ffc21a;
- --side:#ff7a00;--side2:rgba(255,255,255,.18);--sideink:#fff;--sidemute:rgba(255,255,255,.88);--navact:#fff;--navactink:#e06200;
+ --side:#2c2e33;--side2:#373a40;--sideink:#f2f3f5;--sidemute:#a8acb3;--navact:rgba(255,122,0,.16);--navactink:#ff9a40;
  --ok:#168a50;--okbg:#e4f4ea;--warn:#9a5c00;--warnhd:#ffc21a;--warnbg:#fff4d6;--late:#e0352b;--latebg:#fde9e7;--blue:#2457c5;--bluebg:#e9effb;
- --c-app:#ff7a00;--c-wa:#1d9b54;--c-tel:#2457c5;--c-lief:#f27a00;
- --sh:0 1px 2px rgba(80,40,0,.05),0 4px 14px rgba(80,40,0,.06)}
+ --c-app:#2f6fe4;--c-wa:#1d9b54;--c-tel:#2457c5;--c-lief:#f27a00;
+ --sh:0 1px 2px rgba(20,22,26,.05),0 4px 14px rgba(20,22,26,.06)}
 :root[data-theme=dark]{color-scheme:dark;
  --bg:#2c2e33;--surface:#373a40;--sunk:#32353a;--line:#43464d;--line2:#52565e;--ink:#f2f3f5;--mute:#b5b9c0;--faint:#878b93;
  --brand:#ff7a00;--brand2:#ff8d26;--brandbg:rgba(255,122,0,.16);--gold:#ffc21a;
  --side:#232529;--side2:#2f3236;--sideink:#f2f3f5;--sidemute:#a8acb3;--navact:rgba(255,122,0,.15);--navactink:#ff9a40;
  --ok:#43c482;--okbg:rgba(67,196,130,.15);--warn:#ffc21a;--warnhd:#ffc21a;--warnbg:rgba(255,194,26,.14);--late:#f25d52;--latebg:rgba(242,93,82,.15);--blue:#86adf5;--bluebg:rgba(134,173,245,.15);
- --c-app:#ff7a00;--c-wa:#25a35c;--c-tel:#3f74e0;--c-lief:#f27a00;--sh:0 1px 2px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.14)}
+ --c-app:#3b82f6;--c-wa:#25a35c;--c-tel:#3f74e0;--c-lief:#f27a00;--sh:0 1px 2px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.14)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 [hidden]{display:none!important}
@@ -39,6 +39,12 @@ svg{flex:none}
 .b.pri{background:var(--brand);border-color:var(--brand);color:#fff}
 .b.pri:hover{background:var(--brand2);border-color:var(--brand2)}
 .b.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.b.white{background:#fff;border-color:#fff;color:#1d1f23}
+.b.white:hover{background:#eceef1;border-color:#eceef1}
+:root:not([data-theme=dark]) .b.white{border-color:var(--line2)}
+:root:not([data-theme=dark]) .b.white:hover{background:var(--sunk);border-color:var(--line2)}
+.b.red{background:var(--late);border-color:var(--late);color:#fff}
+.b.red:hover{filter:brightness(.93)}
 .b.big{height:50px;font-size:16px;padding:0 22px}
 .b.sm{height:34px;padding:0 12px;font-size:13.5px}
 .b svg{width:18px;height:18px}
@@ -47,10 +53,10 @@ svg{flex:none}
 .ic[aria-pressed=false]{color:var(--faint)}
 
 /* login */
-.login{height:100%;display:grid;place-items:center;padding:24px 16px;overflow:auto;background:var(--brand)}
+.login{height:100%;display:grid;place-items:center;padding:24px 16px;overflow:auto;background:var(--side)}
 .lbox{width:min(360px,100%);background:var(--surface);border:0;border-radius:20px;padding:28px 24px 22px;box-shadow:var(--sh)}
 .lhead{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-.lhead img{width:46px;height:46px;object-fit:contain}
+.lhead img{width:52px;height:52px;object-fit:contain}
 .lhead b{display:block;font-size:18px;font-weight:600}
 .lhead span{font-size:13.5px;color:var(--mute)}
 .lbl{font-size:13.5px;font-weight:500;color:var(--mute);margin-bottom:10px}
@@ -70,7 +76,7 @@ svg{flex:none}
 .app{display:grid;grid-template-columns:232px 1fr;height:100%}
 .side{background:var(--side);color:var(--sideink);display:flex;flex-direction:column;padding:16px 12px;padding-top:calc(16px + env(safe-area-inset-top,0px));gap:4px;overflow:auto}
 .sbrand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px}
-.sbrand img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:50%;padding:4px;box-shadow:0 2px 8px rgba(120,50,0,.2)}
+.sbrand img{width:48px;height:48px;object-fit:contain}
 .sbrand b{display:block;font-weight:800;font-size:17px}
 .sbrand span{display:block;font-size:12.5px;color:var(--sidemute)}
 .nav{display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border-radius:999px;color:var(--sidemute);font-weight:600;font-size:15px;position:relative;width:100%;text-align:left}
@@ -302,19 +308,18 @@ table{width:100%;border-collapse:collapse}
 .toast{background:#1c1b1a;color:#f1efea;border-radius:8px;padding:12px 14px;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .bnav{display:none}
 [data-theme=dark] .toast{background:#4a4e56;border:1px solid var(--line2)}
-[data-theme=dark] .side{border-right:1px solid var(--line)}
-[data-theme=dark] .sfoot{border-top-color:var(--line)}
-[data-theme=dark] .tg i{background:var(--line2)}
-[data-theme=dark] .tg[aria-pressed=true] i{background:#2f9e63}
-[data-theme=dark] .tg.busy[aria-pressed=true] i{background:#e0a800}
+.side{border-right:1px solid var(--line)}
+.sfoot{border-top-color:var(--line)}
+.tg i{background:var(--line2)}
+.tg[aria-pressed=true] i{background:#2f9e63}
+.tg.busy[aria-pressed=true] i{background:#e0a800}
 [data-theme=dark] .b.ok{background:#2f9e63;border-color:#2f9e63}
-[data-theme=dark] .nav[aria-selected=true]{box-shadow:none}
-[data-theme=dark] .nav .bd.g{background:rgba(255,255,255,.12)}
+.nav[aria-selected=true]{box-shadow:none}
+.nav .bd.g{background:rgba(255,255,255,.12)}
 [data-theme=dark] .login{background:var(--bg)}
 [data-theme=dark] .lbox{border:1px solid var(--line)}
-[data-theme=dark] .sbrand img{box-shadow:none}
 [data-theme=dark] .top{background:var(--surface);border-bottom-color:var(--line)}
-[data-theme=dark] .bnav{background:var(--side)!important;border-top-color:var(--line)!important}
+.bnav{background:var(--side)!important;border-top-color:var(--line)!important}
 [data-theme=dark] .tk{background:var(--surface)}
 
 @media (max-width:1280px){.sum .opt{display:none}}
@@ -336,7 +341,7 @@ table{width:100%;border-collapse:collapse}
  .side{display:none}
  .main{grid-row:1}
  .bnav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
- .bnav .nav{flex-direction:column;height:58px;gap:3px;font-size:11.5px;border-radius:0;justify-content:center;color:var(--mute)}
+ .bnav .nav{flex-direction:column;height:58px;gap:3px;font-size:11.5px;border-radius:0;justify-content:center;color:var(--sidemute)}
  .bnav .nav[aria-selected=true]{background:none;color:var(--brand);box-shadow:none}
  .bnav .nav[aria-selected=true]::before{content:"";position:absolute;left:30%;right:30%;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--brand)}
  .bnav .nav .bd{position:absolute;top:5px;left:calc(50% + 6px);right:auto;height:18px;min-width:18px;font-size:11px;margin:0}
@@ -528,7 +533,7 @@ function ticket(o){
  const del=o.mode==='del',t=tinfo(o),e=etaPick[o.id]||baseEta();
  let act='';
  if(o.st==='neu')act=`<div class="step" title="Fertig in Minuten"><button data-eta="-5" aria-label="5 Minuten weniger">−</button><b>${e} Min</b><button data-eta="5" aria-label="5 Minuten mehr">+</button></div><button class="b pri" data-act="acc">Annehmen</button>`;
- if(o.st==='zub')act=`<button class="ic" data-act="bon" title="Bon drucken">${IC.bon}</button><button class="b pri" data-act="go">${del?'Fahrer ist los':'Abholbereit'}</button>`;
+ if(o.st==='zub')act=`<button class="ic" data-act="bon" title="Bon drucken">${IC.bon}</button><button class="b white" data-act="go">${del?'Fahrer ist los':'Abholbereit'}</button>`;
  if(o.st==='weg')act=`<button class="b ok" data-act="fin">${del?'Zugestellt':'Abgeholt'}</button>`;
  return `<article class="tk" data-id="${o.id}">
   <div class="th ${t.c}" data-th="${o.id}"><b>${esc(o.no)}</b><span class="md">${del?'Lieferung':'Abholung'}</span><span class="tm" data-tmr="${o.id}"><small>${t.l}</small>${t.v}</span></div>
@@ -562,8 +567,8 @@ function drawer(){
  const steps=[['Eingang',hm(o.t)],['Angenommen',o.acc?hm(o.acc):''],[del?'Unterwegs':'Abholbereit',o.ready?hm(o.ready):''],['Fertig',o.fin&&o.st==='fertig'?hm(o.fin):'']];
  const reached={neu:1,zub:2,weg:3,fertig:4,abgelehnt:1}[o.st];
  let acts='';
- if(o.st==='neu')acts=`<button class="b big" data-act="rej">Ablehnen</button><span class="grow"></span><div class="step"><button data-eta="-5" aria-label="5 Minuten weniger">−</button><b>${e} Min</b><button data-eta="5" aria-label="5 Minuten mehr">+</button></div><button class="b big pri" data-act="acc">Annehmen</button>`;
- if(o.st==='zub')acts=`<button class="b big" data-act="bon">${IC.bon}Bon</button><span class="grow"></span><button class="b big pri" data-act="go">${del?'Fahrer ist los':'Abholbereit'}</button>`;
+ if(o.st==='neu')acts=`<button class="b big red" data-act="rej">Ablehnen</button><span class="grow"></span><div class="step"><button data-eta="-5" aria-label="5 Minuten weniger">−</button><b>${e} Min</b><button data-eta="5" aria-label="5 Minuten mehr">+</button></div><button class="b big pri" data-act="acc">Annehmen</button>`;
+ if(o.st==='zub')acts=`<button class="b big" data-act="bon">${IC.bon}Bon</button><span class="grow"></span><button class="b big white" data-act="go">${del?'Fahrer ist los':'Abholbereit'}</button>`;
  if(o.st==='weg')acts=`<button class="b big" data-act="bon">${IC.bon}Bon</button><span class="grow"></span><button class="b big ok" data-act="fin">${del?'Zugestellt':'Abgeholt'}</button>`;
  if(o.st==='fertig'||o.st==='abgelehnt')acts=`<button class="b big" data-act="bon">${IC.bon}Bon ansehen</button>`;
  $('dr').innerHTML=`<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-label="Bestellung ${esc(o.no)}">
@@ -712,7 +717,7 @@ function act(a,o){
  if(a==='go'){setSt(o,'weg',{ready:Date.now()});toast(`${esc(o.no)} ${o.mode==='del'?'ist unterwegs':'ist abholbereit'}. Kunde wurde informiert.`)}
  if(a==='fin'){if(open===o.id)open=null;setSt(o,'fertig',{fin:Date.now()});toast(`${esc(o.no)} abgeschlossen.`)}
  if(a==='bon')bon(o);
- if(a==='rej')openModal(`${esc(o.no)} ablehnen`,`<div class="seg col">${['Gerade zu viel los','Artikel ist ausverkauft','Außerhalb vom Liefergebiet','Laden schließt gleich'].map((r,i)=>`<label><input type="radio" name="why" value="${r}" ${i?'':'checked'}>${r}</label>`).join('')}</div>${CH[o.src]?.com?`<p class="note">${CH[o.src].l} wird informiert und erstattet dem Kunden das Geld.</p>`:o.pay==='online'?`<p class="note">Die Reservierung über ${eur(o.total)} wird freigegeben. Der Kunde zahlt nichts.</p>`:''}`,`<button class="b" data-close>Abbrechen</button><button class="b pri" id="dorej" data-id="${o.id}">Ablehnen</button>`);
+ if(a==='rej')openModal(`${esc(o.no)} ablehnen`,`<div class="seg col">${['Gerade zu viel los','Artikel ist ausverkauft','Außerhalb vom Liefergebiet','Laden schließt gleich'].map((r,i)=>`<label><input type="radio" name="why" value="${r}" ${i?'':'checked'}>${r}</label>`).join('')}</div>${CH[o.src]?.com?`<p class="note">${CH[o.src].l} wird informiert und erstattet dem Kunden das Geld.</p>`:o.pay==='online'?`<p class="note">Die Reservierung über ${eur(o.total)} wird freigegeben. Der Kunde zahlt nichts.</p>`:''}`,`<button class="b" data-close>Abbrechen</button><button class="b red" id="dorej" data-id="${o.id}">Ablehnen</button>`);
 }
 function stepEta(o,d){etaPick[o.id]=Math.min(90,Math.max(10,(etaPick[o.id]||baseEta())+d))}
 
