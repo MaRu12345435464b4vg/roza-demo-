@@ -234,7 +234,7 @@ footer summary{cursor:pointer;color:var(--ink);font-weight:700}
   <h1><span>Frisch vom Spieß.</span> <em>Direkt zu dir.</em></h1>
   <p class="lead">Döner, Dürüm, Lahmacun, Pizza und Pide, frisch gemacht in der <b>Hofheimer Str. 10</b>. In einer Minute bestellt, per WhatsApp an uns geschickt.</p>
   <div class="ctas"><a class="big fire" href="#beliebt">Jetzt bestellen</a><a class="big ghostbtn" href="#drehspiess">Speisekarte ansehen</a></div>
-  <ul class="facts"><li id="openstate"></li><li><span class="star">★</span><b>4,8</b> bei Google</li><li>Lieferung <b>12–20 Uhr</b></li></ul>
+  <ul class="facts"><li id="openstate"></li><li><span class="star">★</span><b>4,8</b> bei Google</li><li id="delfact">Lieferung <b>12–20 Uhr</b></li></ul>
  </div>
 </section>
 
@@ -264,7 +264,7 @@ footer summary{cursor:pointer;color:var(--ink);font-weight:700}
  <img class="fl" src="img/logo.png" alt="">
  <div>
   <b style="color:var(--ink)">ROZA Imbiss</b> · Hofheimer Str. 10, 97437 Hassfurt · Telefon 09521 622 90 61 · WhatsApp 0173 527 86 55<br>
-  Mo–Sa 11–22 Uhr, So und Feiertage 12–22 Uhr. Preise inkl. MwSt. laut Flyer, Irrtümer vorbehalten.<br>
+  <span id="hrs">Mo–Sa 11–22 Uhr, So 12–22 Uhr</span>. Preise inkl. MwSt. laut Flyer, Irrtümer vorbehalten.<br>
   Demo-Bestellseite: Es wird keine Bestellung an ROZA gesendet. Saucen-Auswahl und „Beliebt“-Markierungen sind Beispiele. <a href="dashboard.html" style="color:var(--amber)">Küchen-Dashboard (Demo) ansehen</a>
   <details><summary>Bildnachweise</summary><p style="margin:6px 0 0">Beispielfotos von Unsplash und Wikimedia Commons, für den Livebetrieb durch eigene Fotos von ROZA ersetzen. Die meisten Gerichte: Unsplash (Unsplash-Lizenz). Wikimedia Commons, Fotografen und Lizenzen: Hero-Foto: Vyacheslav Argenberg (CC BY 4.0) · Adesolive (CC0) · Anagoria (CC BY-SA 4.0) · Andy Li (CC0) · Ceeseven (CC BY-SA 4.0) · Chainwit. (CC BY-SA 4.0) · Christian &quot;VisualBeo&quot; Horvat (CC BY-SA 3.0) · E4024 (CC BY-SA 4.0) · Evan Swigart from Chicago, USA (CC BY 2.0) · Garrett Ziegler (CC BY-SA 4.0) · Geoff Peters from Vancouver, BC, Canada (CC BY 2.0) · HaJunkiyada (CC BY-SA 4.0) · Hmioannou (CC BY 3.0) · Javier Somoza (CC BY-SA 4.0) · JIP (CC BY-SA 4.0) · JonathanAaronBridgemohan (CC BY-SA 4.0) · Jun (CC BY-SA 4.0) · Maksym Kozlenko (CC BY-SA 4.0) · Matsievsky (CC BY-SA 4.0) · naotakem (CC BY 2.0) · Pava (CC BY-SA 3.0 it) · Robert Loescher (CC BY-SA 4.0) · Ryan Snyder (CC BY 2.0) · Sharon Mollerus from Duluth, USA (CC BY 2.0) · Tony Webster from Minneapolis, Minnesota, United States (CC BY-SA 2.0) · transcendancing (CC BY-SA 2.0) · Wiki.cullin (CC BY-SA 4.0) · الحمازي (CC BY-SA 4.0) · やましこ (CC BY-SA 2.0)</p></details>
  </div>
@@ -277,7 +277,7 @@ const eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
-const img=k=>`img/${k}.jpg?v=13`;
+const img=k=>/^data:/.test(k)?k:`img/${k}.jpg?v=13`;
 
 /* menu from the printed flyer; last field = photo */
 const M=[
@@ -297,7 +297,16 @@ const M=[
 ];
 const HOT=[1,8,28,45,60,69];
 const ITEMS={};
-M.forEach(c=>c.items.forEach(([n,name,desc,p,art])=>{ITEMS[n]={n,name,desc,cat:c.id,art,price:Array.isArray(p)?p.map(P):[P(p)]}}));
+const M0=JSON.parse(JSON.stringify(M));
+function applyEd(){
+ let e={items:{},added:[]};try{const x=JSON.parse(localStorage.getItem('roza-menu-ed')||'null');if(x&&x.items)e=Object.assign({added:[]},x)}catch(er){}
+ M.forEach((c,i)=>{c.items=M0[i].items.map(x=>x.slice())});
+ (e.added||[]).forEach(a=>{const c=M[a.ci];if(c)c.items.push([a.n,a.name,'',(a.price[0]/100).toFixed(2).replace('.',','),a.art||c.items[0][4]])});
+ Object.keys(ITEMS).forEach(k=>delete ITEMS[k]);
+ M.forEach(c=>c.items.forEach(([n,name,desc,p,art])=>{ITEMS[n]={n,name,desc,cat:c.id,art,price:Array.isArray(p)?p.map(P):[P(p)]}}));
+ Object.entries(e.items||{}).forEach(([n,v])=>{const it=ITEMS[n];if(!it)return;if(v.name)it.name=v.name;if(v.desc)it.desc=v.desc;if(v.price&&v.price.length){const p=v.price.slice(0,it.price.length);while(p.length<it.price.length)p.push(it.price[p.length]);it.price=p}if(v.photo)it.art=v.photo;it.hidden=!!v.hidden});
+}
+applyEd();
 /* flyer names stay 1:1 inside their section; outside it (Beliebt, cart, order) pizza and pasta get their kind in front */
 const full=it=>(it.cat==='pizza'&&!/pizza|calzone/i.test(it.name)?'Pizza ':it.cat==='pasta'?'Pasta ':'')+it.name;
 const tile=k=>`<img class="tile" src="${img(k)}" alt="" loading="lazy" width="104" height="104">`;
@@ -329,26 +338,45 @@ const S={mode:'del',cart:[],step:'cart',zone:'',slot:'asap',pay:'bar',name:'',ph
 let mod=null;
 try{const s=JSON.parse(localStorage.getItem('roza-demo2')||'null');if(s&&Array.isArray(s.cart))Object.assign(S,{cart:s.cart.filter(l=>ITEMS[l.n]),mode:s.mode||'del',name:s.name||'',phone:s.phone||'',street:s.street||'',zone:s.zone||''})}catch(e){}
 const save=()=>{try{localStorage.setItem('roza-demo2',JSON.stringify({cart:S.cart,mode:S.mode,name:S.name,phone:S.phone,street:S.street,zone:S.zone}))}catch(e){}};
-const ZONES=[{id:'inn',t:'Hassfurt Innenstadt',min:2500},{id:'k8',t:'Umkreis bis 8 km',min:4000},{id:'k15',t:'Umkreis 10–15 km',min:6000}];
-const FEE=300;
-
-const open=d=>({o:d.getDay()===0?12*60:11*60,c:22*60});
-function nowInfo(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),h=open(d);return{d,m,isOpen:m>=h.o&&m<h.c,del:m>=12*60&&m<20*60}}
+const DCFG={week:[[720,1320],[660,1320],[660,1320],[660,1320],[660,1320],[660,1320],[660,1320]],del:[720,1200],special:[],zones:[{id:'inn',t:'Hassfurt Innenstadt',min:2500,fee:300},{id:'k8',t:'Umkreis bis 8 km',min:4000,fee:300},{id:'k15',t:'Umkreis 10–15 km',min:6000,fee:300}],prep:30};
+const CFG=()=>{const d=JSON.parse(JSON.stringify(DCFG));try{const c=JSON.parse(localStorage.getItem('roza-cfg')||'null');return c&&Array.isArray(c.week)?Object.assign(d,c):d}catch(e){return d}};
+const ZONES=()=>CFG().zones;
+const ymdL=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const mmT=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const hS=m=>m%60?mmT(m):String(m/60|0);
+const eurS=c=>c%100?eur(c):(c/100)+' €';
+function hoursOn(d,c){c=c||CFG();const k=ymdL(d),x=(c.special||[]).find(s=>s.from<=k&&k<=(s.to||s.from));if(x)return x.closed?null:[x.o,x.c];return c.week[d.getDay()]}
+const specialOn=d=>(CFG().special||[]).find(s=>{const k=ymdL(d);return s.from<=k&&k<=(s.to||s.from)});
+const pauseUntil=()=>{try{return +(localStorage.getItem('roza-pause-until')||0)}catch(e){return 0}};
+const pausedNow=()=>{try{if(localStorage.getItem('roza-paused')!=='1')return false}catch(e){return false}const u=pauseUntil();return !u||Date.now()<u};
+function nowInfo(){const c=CFG(),d=new Date(),m=d.getHours()*60+d.getMinutes(),h=hoursOn(d,c),isOpen=!!h&&m>=h[0]&&m<h[1];return{d,m,h,isOpen,del:isOpen&&m>=c.del[0]&&m<c.del[1]}}
+function nextOpenTxt(){const d=new Date();for(let i=0;i<10;i++){const x=new Date(d);x.setDate(d.getDate()+i);const h=hoursOn(x);if(!h)continue;const m=d.getHours()*60+d.getMinutes();if(i===0&&m>=h[0])continue;return (i===0?'heute':i===1?'morgen':x.toLocaleDateString('de-DE',{weekday:'long'}))+' um '+hS(h[0])+' Uhr'}return ''}
 function slots(){
- const I=nowInfo(),out=[];
- const make=(base,label,from)=>{const h=open(base);let a=S.mode==='del'?12*60:h.o,b=S.mode==='del'?20*60:h.c-15;a=Math.ceil(Math.max(a,from)/15)*15;for(let t=a;t<=b;t+=15)out.push(label+' '+String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0'))};
- make(I.d,'Heute',I.m+30);
- if(out.length<4){const t=new Date(I.d);t.setDate(t.getDate()+1);make(t,'Morgen',0)}
+ const c=CFG(),I=nowInfo(),out=[];let days=0;
+ for(let i=0;i<10&&days<2;i++){
+  const base=new Date(I.d);base.setDate(base.getDate()+i);const h=hoursOn(base,c);if(!h)continue;
+  const label=i===0?'Heute':i===1?'Morgen':base.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')+' '+base.getDate()+'.'+(base.getMonth()+1)+'.';
+  let a=S.mode==='del'?Math.max(h[0],c.del[0]):h[0],b=S.mode==='del'?Math.min(h[1],c.del[1])-15:h[1]-15;
+  a=Math.ceil(Math.max(a,i===0?I.m+30:0,i===0&&pausedNow()&&pauseUntil()?(new Date(pauseUntil()).getHours()*60+new Date(pauseUntil()).getMinutes()+15):0)/15)*15;
+  const n0=out.length;for(let t=a;t<=b;t+=15)out.push(label+' '+mmT(t));
+  if(out.length>n0)days++;if(out.length>=4&&i===0)break;
+ }
  return out;
 }
-const asapOk=()=>{const I=nowInfo();return S.mode==='del'?(I.del&&I.isOpen):I.isOpen};
+const asapOk=()=>{const I=nowInfo();return !pausedNow()&&(S.mode==='del'?I.del:I.isOpen)};
+function hoursText(){
+ const c=CFG(),N=['So','Mo','Di','Mi','Do','Fr','Sa'],ord=[1,2,3,4,5,6,0],g=[];
+ ord.forEach(d=>{const h=c.week[d],k=h?hS(h[0])+'–'+hS(h[1])+' Uhr':'Ruhetag',l=g[g.length-1];if(l&&l.k===k)l.to=d;else g.push({from:d,to:d,k})});
+ return g.map(x=>(x.from===x.to?N[x.from]:N[x.from]+'–'+N[x.to])+' '+x.k).join(', ');
+}
+setInterval(()=>{try{head()}catch(e){}},30000);
 
 const unit=l=>{const it=ITEMS[l.n];let p=it.price[0];opts(it).forEach((g,gi)=>(l.sel[gi]||[]).forEach(ci=>p+=g.c[ci][1]));return p};
 const sub=()=>S.cart.reduce((a,l)=>a+unit(l)*l.q,0);
 const cnt=()=>S.cart.reduce((a,l)=>a+l.q,0);
-const zone=()=>ZONES.find(z=>z.id===S.zone);
-const fee=()=>S.mode==='del'?FEE:0;
-const minNeed=()=>S.mode==='del'?(zone()?zone().min:2500):0;
+const zone=()=>ZONES().find(z=>z.id===S.zone);
+const fee=()=>S.mode==='del'?(zone()||ZONES()[0]||{fee:300}).fee:0;
+const minNeed=()=>S.mode==='del'?(zone()||ZONES()[0]||{min:2500}).min:0;
 const desc=l=>{const g=opts(ITEMS[l.n]),p=[];g.forEach((gr,gi)=>{const s=(l.sel[gi]||[]).map(ci=>gr.c[ci][0]);if(s.length&&!(gr.k==='Sauce'&&s[0]==='Hausrezept'))p.push((gr.one?gr.k+': ':'')+s.join(', '))});if(l.note)p.push('„'+l.note+'“');return p.join(' · ')};
 
 
@@ -400,11 +428,14 @@ const desc=l=>{const g=opts(ITEMS[l.n]),p=[];g.forEach((gr,gi)=>{const s=(l.sel[
 }
 function head(){
  const I=nowInfo();
- $('openstate').innerHTML=I.isOpen?'<span class="dot"></span><b>Jetzt geöffnet</b> · bis 22 Uhr':'<span class="dot off"></span><b>Gerade geschlossen</b> · Vorbestellen möglich';
+ const c=CFG(),sp=specialOn(I.d),pu=pauseUntil(),nx=nextOpenTxt();
+ $('openstate').innerHTML=pausedNow()?`<span class="dot off"></span><b>Bestellpause</b> · ${pu?'ab '+mmT(new Date(pu).getHours()*60+new Date(pu).getMinutes())+' Uhr wieder':'bald wieder'} · Vorbestellen möglich`:I.isOpen?`<span class="dot"></span><b>Jetzt geöffnet</b> · bis ${hS(I.h[1])} Uhr${sp&&sp.note?' · '+esc(sp.note):''}`:`<span class="dot off"></span><b>${sp&&sp.closed?'Heute geschlossen':'Gerade geschlossen'}</b>${sp&&sp.note?' ('+esc(sp.note)+')':''}${nx?' · öffnet '+nx:''} · Vorbestellen möglich`;
+ $('delfact').innerHTML=`Lieferung <b>${hS(c.del[0])}–${hS(c.del[1])} Uhr</b>`;
+ if($('hrs'))$('hrs').textContent=hoursText();
  if(noDel()&&S.mode==='del'){S.mode='pick';save()}
  $('m-del').disabled=noDel();$('m-del').title=noDel()?'Heute keine Lieferung':'';
  $('m-del').setAttribute('aria-pressed',S.mode==='del');$('m-pick').setAttribute('aria-pressed',S.mode==='pick');
- $('modeinfo').innerHTML=(noDel()?'<b>Heute nur Abholung</b> in der Hofheimer Str. 10 · keine Lieferkosten':S.mode==='del'?'Lieferung 12–20 Uhr · ab 25 € · <b>3 € Lieferkosten</b>':'Abholung in der Hofheimer Str. 10 · <b>keine Lieferkosten</b>')+(isBusy()?'<span class="busy">· Gerade viel los, ca. 15 Min. länger</span>':'');
+ $('modeinfo').innerHTML=(noDel()?'<b>Heute nur Abholung</b> in der Hofheimer Str. 10 · keine Lieferkosten':S.mode==='del'?`Lieferung ${hS(c.del[0])}–${hS(c.del[1])} Uhr · ab ${eurS((ZONES()[0]||{min:2500}).min)} · <b>${eurS((ZONES()[0]||{fee:300}).fee)} Lieferkosten</b>`:'Abholung in der Hofheimer Str. 10 · <b>keine Lieferkosten</b>')+(isBusy()?'<span class="busy">· Gerade viel los, ca. 15 Min. länger</span>':'');
 }
 const soldOut=()=>{try{const a=JSON.parse(localStorage.getItem('roza-soldout')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 const noDel=()=>{try{return localStorage.getItem('roza-nodel')==='1'}catch(e){return false}};
@@ -416,8 +447,8 @@ function menu(){
  const card=(it,f)=>{const nm=f?full(it):it.name;return SO.includes(it.n)?`<div class="card so" aria-disabled="true"><span><span class="nm"><i>${it.n}.</i>${esc(nm)}</span>${it.desc?`<span class="ds">${esc(it.desc)}</span>`:''}<span class="pr">Heute ausverkauft</span></span>${tile(it.art)}</div>`:`<button class="card" data-n="${it.n}">${inCart[it.n]?`<span class="cnt">${inCart[it.n]}×</span>`:''}<span><span class="nm"><i>${it.n}.</i>${esc(nm)}${HOT.includes(it.n)?'<span class="hot">Beliebt</span>':''}</span>${it.desc?`<span class="ds">${esc(it.desc)}</span>`:''}<span class="pr">${it.price.length>1?'ab ':''}${eur(it.price[0])}</span></span>${tile(it.art)}<span class="plus" aria-hidden="true">+</span></button>`};
  const match=it=>!v||String(it.n)===v||(full(it)+' '+it.desc).toLowerCase().includes(v);
  let html='';
- if(!v)html+=`<section id="beliebt"><h2>Beliebt</h2><p class="sub">Was in Hassfurt am meisten bestellt wird</p><div class="grid">${HOT.map(n=>card(ITEMS[n],1)).join('')}</div></section>`;
- M.forEach(c=>{const its=c.items.map(i=>ITEMS[i[0]]).filter(match);if(its.length)html+=`<section id="${c.id}"><h2>${esc(c.t)}<small>${its.length} ${c.id==='getraenke'?'Getränke':'Gerichte'}</small></h2>${c.s?`<p class="sub">${esc(c.s)}</p>`:''}<div class="grid">${its.map(it=>card(it)).join('')}</div></section>`});
+ if(!v)html+=`<section id="beliebt"><h2>Beliebt</h2><p class="sub">Was in Hassfurt am meisten bestellt wird</p><div class="grid">${HOT.filter(n=>ITEMS[n]&&!ITEMS[n].hidden).map(n=>card(ITEMS[n],1)).join('')}</div></section>`;
+ M.forEach(c=>{const its=c.items.map(i=>ITEMS[i[0]]).filter(it=>!it.hidden).filter(match);if(its.length)html+=`<section id="${c.id}"><h2>${esc(c.t)}<small>${its.length} ${c.id==='getraenke'?'Getränke':'Gerichte'}</small></h2>${c.s?`<p class="sub">${esc(c.s)}</p>`:''}<div class="grid">${its.map(it=>card(it)).join('')}</div></section>`});
  $('menu').innerHTML=html||'<p class="none">Nichts gefunden. Versuch es mit einem anderen Wort oder der Nummer vom Flyer.</p>';
  $('chips').innerHTML=(v?[]:[{id:'beliebt',t:'Beliebt'}]).concat(M).map(c=>`<a href="#${c.id}">${esc(c.t)}</a>`).join('');
 }
@@ -468,7 +499,7 @@ const sums=()=>{const s=sub(),f=fee();return `<div class="sum"><span>Zwischensum
 function minHtml(){
  if(S.mode!=='del')return '';
  const need=minNeed(),s=sub(),pct=Math.min(100,s/need*100),z=zone();
- return `<div class="minbar">${s>=need?`Mindestbestellwert ${z?'für '+esc(z.t)+' ':''}erreicht`:`Noch ${eur(need-s)} bis zum Mindestbestellwert ${z?'für '+esc(z.t):'(Innenstadt 25 €)'}`}<div class="track"><i style="width:${pct}%"></i></div></div>`;
+ return `<div class="minbar">${s>=need?`Mindestbestellwert ${z?'für '+esc(z.t)+' ':''}erreicht`:`Noch ${eur(need-s)} bis zum Mindestbestellwert ${z?'für '+esc(z.t):'(ab '+eurS(need)+')'}`}<div class="track"><i style="width:${pct}%"></i></div></div>`;
 }
 function cartView(){
  if(!S.cart.length){$('cbody').innerHTML=`<div class="empty"><img src="${img('dteller')}" alt=""><p><b>Noch leer.</b><br>Tippe auf ein Gericht, um es hinzuzufügen.</p></div>`;$('cfoot').innerHTML='';return}
@@ -480,11 +511,11 @@ function detailsView(){
  const sl=slots(),asap=asapOk();
  if(!asap&&S.slot==='asap')S.slot=sl[0]||'asap';
  $('cbody').innerHTML=`
- ${S.mode==='del'?`<label class="f">Liefergebiet</label><div class="seg">${ZONES.map(z=>`<label class="opt"><input type="radio" name="zone" value="${z.id}" ${S.zone===z.id?'checked':''}>${z.t}<em>ab ${eur(z.min)}</em></label>`).join('')}</div>
+ ${S.mode==='del'?`<label class="f">Liefergebiet</label><div class="seg">${ZONES().map(z=>`<label class="opt"><input type="radio" name="zone" value="${esc(z.id)}" ${S.zone===z.id?'checked':''}>${esc(z.t)}<em>ab ${eurS(z.min)} · ${eurS(z.fee)} Lieferkosten</em></label>`).join('')}</div>
  <label class="f" for="street">Straße, Hausnummer, Ort</label><input class="in" id="street" autocomplete="street-address" placeholder="z. B. Hauptstraße 5, 97437 Hassfurt" value="${esc(S.street)}">`:`<p style="margin:4px 0 0">Abholung bei ROZA, Hofheimer Str. 10, 97437 Hassfurt.</p>`}
  <label class="f" for="slot">${S.mode==='del'?'Lieferzeit':'Abholzeit'}</label>
  <select class="in" id="slot">${asap?`<option value="asap" ${S.slot==='asap'?'selected':''}>So schnell wie möglich</option>`:''}${sl.map(t=>`<option ${S.slot===t?'selected':''}>${t}</option>`).join('')}</select>
- ${!asap?`<div class="note">${S.mode==='del'?'Lieferung läuft 12–20 Uhr.':'Gerade geschlossen.'} Du kannst für später vorbestellen.</div>`:''}
+ ${!asap?`<div class="note">${pausedNow()?'ROZA macht gerade eine Bestellpause.':S.mode==='del'?'Lieferung läuft '+hS(CFG().del[0])+'–'+hS(CFG().del[1])+' Uhr.':'Gerade geschlossen.'} Du kannst für später vorbestellen.</div>`:''}
  <label class="f" for="name">Name</label><input class="in" id="name" autocomplete="name" value="${esc(S.name)}">
  <label class="f" for="phone">Telefon für Rückfragen</label><input class="in" id="phone" type="tel" autocomplete="tel" placeholder="0151 …" value="${esc(S.phone)}">
  <label class="f">Bezahlung</label><div class="seg">
@@ -510,24 +541,26 @@ function pushOrder(){
 }
 addEventListener('storage',e=>{
  if(e.key==='roza-soldout'){menu();return}
- if(e.key==='roza-busy'){head();return}
+ if(e.key==='roza-busy'||e.key==='roza-paused'||e.key==='roza-pause-until'){render();return}
+ if(e.key==='roza-cfg'){render();return}
+ if(e.key==='roza-menu-ed'){applyEd();render();return}
  if(e.key==='roza-nodel'){render();return}
  if(e.key!==OKEY||S.step!=='done'||!S.oid)return;
  let o=null;try{o=JSON.parse(e.newValue||'[]').find(x=>x.id===S.oid)}catch(x){}
  if(!o)return;clearInterval(timer);S.dash=o;
- S.stat={neu:1,zub:2,weg:3,fertig:9,abgelehnt:1}[o.st]??S.stat;
+ S.stat={neu:1,vor:2,zub:2,weg:3,fertig:9,abgelehnt:1}[o.st]??S.stat;
  const sc=$('cbody').scrollTop;doneView();$('cbody').scrollTop=sc;
 });
 function msg(){
  const z=zone(),lines=S.cart.map(l=>{const it=ITEMS[l.n],d=desc(l);return `${l.q}× ${it.n}. ${full(it)}${d?' ('+d+')':''} – ${eur(unit(l)*l.q)}`});
- return [`*Neue Bestellung ROZA* ${S.orderNo}`,S.mode==='del'?`🛵 Lieferung · ${z?z.t:''}`:'🥡 Abholung',`Zeit: ${S.slot==='asap'?'so schnell wie möglich':S.slot}`,'',...lines,'',`Zwischensumme: ${eur(sub())}`,...(S.mode==='del'?[`Lieferkosten: ${eur(FEE)}`]:[]),`*Gesamt: ${eur(sub()+fee())}*`,`Zahlung: ${S.pay==='bar'?'Bar':S.pay==='online'?'Online bezahlt (reserviert)':'Karte'}`,'',`Name: ${S.name}`,`Tel: ${S.phone}`,...(S.mode==='del'?[`Adresse: ${S.street}`]:[]),...(S.note?[`Anmerkung: ${S.note}`]:[])].join('\n');
+ return [`*Neue Bestellung ROZA* ${S.orderNo}`,S.mode==='del'?`🛵 Lieferung · ${z?z.t:''}`:'🥡 Abholung',`Zeit: ${S.slot==='asap'?'so schnell wie möglich':S.slot}`,'',...lines,'',`Zwischensumme: ${eur(sub())}`,...(S.mode==='del'?[`Lieferkosten: ${eur(fee())}`]:[]),`*Gesamt: ${eur(sub()+fee())}*`,`Zahlung: ${S.pay==='bar'?'Bar':S.pay==='online'?'Online bezahlt (reserviert)':'Karte'}`,'',`Name: ${S.name}`,`Tel: ${S.phone}`,...(S.mode==='del'?[`Adresse: ${S.street}`]:[]),...(S.note?[`Anmerkung: ${S.note}`]:[])].join('\n');
 }
 function doneView(){
- const D=S.dash,rej=D&&D.st==='abgelehnt',eta=D&&D.acc&&D.eta?new Date(D.acc+D.eta*60000):null,hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
- const st=['Bestellung an ROZA geschickt',eta?`ROZA hat angenommen, fertig ca. ${hhmm(eta)} Uhr`:'ROZA bestätigt die Bestellung'+(S.pay==='online'?' (erst dann wird abgebucht)':''),'In Zubereitung',S.mode==='del'?'Unterwegs zu dir':'Abholbereit. Guten Appetit!',...(S.mode==='del'?['Geliefert. Guten Appetit!']:[])];
+ const D=S.dash,rej=D&&D.st==='abgelehnt',eta=D&&D.sched?new Date(D.sched):D&&D.acc&&D.eta?new Date(D.acc+D.eta*60000):null,hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ const st=['Bestellung an ROZA geschickt',eta?`ROZA hat angenommen, fertig ca. ${hhmm(eta)} Uhr`:'ROZA bestätigt die Bestellung'+(S.pay==='online'?' (erst dann wird abgebucht)':''),D&&D.st==='vor'?`Wird rechtzeitig zubereitet, Start um ${hhmm(new Date(D.sched-(D.eta||30)*60000))} Uhr`:'In Zubereitung',S.mode==='del'?'Unterwegs zu dir':'Abholbereit. Guten Appetit!',...(S.mode==='del'?['Geliefert. Guten Appetit!']:[])];
  const last=st.length;
  $('cbody').innerHTML=`<p style="margin:0 0 8px"><b>${rej?'Das tut uns leid':'Danke'}, ${esc(S.name.split(' ')[0]||'')}!</b> ${rej?'':'Deine Bestellung '+esc(S.orderNo)+' ist bei ROZA eingegangen.'}</p>
- ${rej?`<div class="note" style="color:#ffb4a6">ROZA konnte die Bestellung gerade nicht annehmen${D.reason?': '+esc(D.reason):''}. ${S.pay==='online'?'Die Reservierung wurde freigegeben, dir wird nichts abgebucht.':''}</div>`:`<ul class="status">${st.map((t,i)=>`<li class="${i<S.stat?'done':i===S.stat?'now':''}"><b></b>${t}</li>`).join('')}</ul>`}
+ ${rej?`<div class="note" style="color:#ffb4a6">${D.storno?'ROZA musste die Bestellung leider stornieren':'ROZA konnte die Bestellung gerade nicht annehmen'}${D.reason?': '+esc(D.reason):''}. ${S.pay==='online'?(D.storno?'Der Betrag wird dir automatisch erstattet.':'Die Reservierung wurde freigegeben, dir wird nichts abgebucht.'):''}</div>`:`<ul class="status">${st.map((t,i)=>`<li class="${i<S.stat?'done':i===S.stat?'now':''}"><b></b>${t}</li>`).join('')}</ul>`}
  <div class="dsum"><div><span>Gesamt</span><b>${eur(sub()+fee())}</b></div><div><span>Zahlung</span><b>${S.pay==='online'?(S.stat>=2&&!rej?'Online bezahlt':'Online, reserviert'):S.pay==='bar'?'Bar':'Karte'}</b></div><div><span>${S.mode==='del'?'Lieferung':'Abholung'}</span><b>${S.slot==='asap'?'so schnell wie möglich':esc(S.slot)}</b></div></div>
  <a class="dashlink" href="dashboard.html" target="_blank" rel="noopener"><b>Küchen-Dashboard öffnen</b><span>Demo: Bestellung dort annehmen und hier live mitverfolgen. PIN 1234</span></a>
  <p class="note">${dashAlive()?'Das Küchen-Dashboard ist offen: Der Status hier folgt der Küche.':'Ohne offenes Dashboard läuft der Status zur Ansicht automatisch durch.'}</p>`;
@@ -562,7 +595,7 @@ $('cart').addEventListener('click',e=>{
   if(S.mode==='del'&&S.street.length<5)err.push('Bitte die Lieferadresse eintragen.');
   if(S.name.length<2)err.push('Bitte deinen Namen eintragen.');
   if(S.phone.replace(/\D/g,'').length<6)err.push('Bitte eine Telefonnummer eintragen.');
-  if(lsGet('roza-paused')==='1')err.push('ROZA nimmt gerade keine Online-Bestellungen an. (Demo: im Küchen-Dashboard pausiert.)');
+  if(pausedNow()&&S.slot==='asap')err.push('ROZA macht gerade eine Bestellpause'+(pauseUntil()?' bis '+mmT(new Date(pauseUntil()).getHours()*60+new Date(pauseUntil()).getMinutes())+' Uhr':'')+'. Du kannst für später vorbestellen.');
   if(S.mode==='del'&&zone()&&sub()<minNeed())err.push(`Für ${zone().t} gilt ein Mindestbestellwert von ${eur(minNeed())}.`);
   if(err.length){$('ferr').innerHTML=err.map(esc).join('<br>');$('ferr').scrollIntoView({block:'center',behavior:'smooth'});return}
   S.orderNo='#R-'+String(1000+Math.floor(Math.random()*9000));S.step='done';S.stat=0;S.oid='o'+Date.now();S.dash=null;
