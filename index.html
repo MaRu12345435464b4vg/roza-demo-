@@ -80,6 +80,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#ffb347,#ff7a24 60%,#f
 .mode{display:flex;background:var(--panel2);border-radius:99px;padding:4px;flex:none}
 .mode button{border:0;background:none;padding:8px 16px;border-radius:99px;font-weight:700;font-size:15px}
 .mode button[aria-pressed=true]{background:var(--fire);color:#fff}
+.mode button:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
 .modeinfo{font-size:14px;color:var(--mute);flex:1 1 220px}
 .search{flex:1 1 220px;max-width:340px}
 .search input{width:100%;font:16px "Open Sans",sans-serif;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
@@ -400,10 +401,13 @@ const desc=l=>{const g=opts(ITEMS[l.n]),p=[];g.forEach((gr,gi)=>{const s=(l.sel[
 function head(){
  const I=nowInfo();
  $('openstate').innerHTML=I.isOpen?'<span class="dot"></span><b>Jetzt geöffnet</b> · bis 22 Uhr':'<span class="dot off"></span><b>Gerade geschlossen</b> · Vorbestellen möglich';
+ if(noDel()&&S.mode==='del'){S.mode='pick';save()}
+ $('m-del').disabled=noDel();$('m-del').title=noDel()?'Heute keine Lieferung':'';
  $('m-del').setAttribute('aria-pressed',S.mode==='del');$('m-pick').setAttribute('aria-pressed',S.mode==='pick');
- $('modeinfo').innerHTML=(S.mode==='del'?'Lieferung 12–20 Uhr · ab 25 € · <b>3 € Lieferkosten</b>':'Abholung in der Hofheimer Str. 10 · <b>keine Lieferkosten</b>')+(isBusy()?'<span class="busy">· Gerade viel los, ca. 15 Min. länger</span>':'');
+ $('modeinfo').innerHTML=(noDel()?'<b>Heute nur Abholung</b> in der Hofheimer Str. 10 · keine Lieferkosten':S.mode==='del'?'Lieferung 12–20 Uhr · ab 25 € · <b>3 € Lieferkosten</b>':'Abholung in der Hofheimer Str. 10 · <b>keine Lieferkosten</b>')+(isBusy()?'<span class="busy">· Gerade viel los, ca. 15 Min. länger</span>':'');
 }
 const soldOut=()=>{try{const a=JSON.parse(localStorage.getItem('roza-soldout')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const noDel=()=>{try{return localStorage.getItem('roza-nodel')==='1'}catch(e){return false}};
 const isBusy=()=>{try{return localStorage.getItem('roza-busy')==='1'}catch(e){return false}};
 function menu(){
  const SO=soldOut();
@@ -507,6 +511,7 @@ function pushOrder(){
 addEventListener('storage',e=>{
  if(e.key==='roza-soldout'){menu();return}
  if(e.key==='roza-busy'){head();return}
+ if(e.key==='roza-nodel'){render();return}
  if(e.key!==OKEY||S.step!=='done'||!S.oid)return;
  let o=null;try{o=JSON.parse(e.newValue||'[]').find(x=>x.id===S.oid)}catch(x){}
  if(!o)return;clearInterval(timer);S.dash=o;
@@ -552,6 +557,7 @@ $('cart').addEventListener('click',e=>{
  if(t.closest('#send')){
   readForm();
   const err=[];
+  if(S.mode==='del'&&noDel())err.push('ROZA liefert gerade nicht, bitte Abholung wählen.');
   if(S.mode==='del'&&!S.zone)err.push('Bitte ein Liefergebiet wählen.');
   if(S.mode==='del'&&S.street.length<5)err.push('Bitte die Lieferadresse eintragen.');
   if(S.name.length<2)err.push('Bitte deinen Namen eintragen.');

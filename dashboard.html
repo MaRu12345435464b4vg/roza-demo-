@@ -283,6 +283,44 @@ table{width:100%;border-collapse:collapse}
 .kc .dl span{font-weight:400;color:var(--faint);white-space:nowrap}
 .kc .dl.g{color:var(--ok)}.kc .dl.r{color:var(--late)}
 .demo{font-size:13px;color:var(--faint)}
+.rpanel .rrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rpanel .rrow select{width:auto;min-width:200px;flex:0 1 240px}
+.rmail{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.rmail .rchk{display:flex;gap:8px;align-items:center;font-weight:700}
+.rmail .rchk input{width:18px;height:18px;accent-color:var(--brand)}
+.rmail .rday{display:flex;gap:6px;align-items:center;color:var(--mute)}
+.rmail .rday select{width:auto;height:36px}
+.rmail #mailto{flex:1 1 220px;width:auto;height:36px}
+.rpanel .demo{margin:10px 0 0}
+#rep{position:fixed;inset:0;z-index:80;background:rgba(20,21,24,.72);display:flex;flex-direction:column}
+#rep[hidden]{display:none}
+.rbar{display:flex;gap:8px;align-items:center;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--side);color:#fff}
+.rbar .grow{flex:1}
+.rscroll{flex:1;overflow:auto;padding:18px 12px 40px;-webkit-overflow-scrolling:touch}
+.rp{background:#fff;color:#1d1f23;max-width:800px;margin:0 auto;padding:36px 40px;border-radius:6px;font-size:12.5px;line-height:1.45;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.rp header{display:flex;gap:16px;align-items:center;border-bottom:2px solid #ff7a00;padding-bottom:14px}
+.rp header img{width:56px;height:56px;object-fit:contain}
+.rp h1{margin:0;font-size:22px;font-weight:800}
+.rp header p{margin:2px 0 0;color:#62666e;font-size:12px}
+.rp .rdemo{margin:10px 0 0;padding:6px 10px;background:#fff4e8;border-radius:6px;color:#9a4b00;font-size:11.5px}
+.rp .rk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 6px}
+.rp .rk div{border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px}
+.rp .rk span{display:block;color:#62666e;font-size:11px}
+.rp .rk b{font-size:17px}
+.rp h2{font-size:14px;margin:18px 0 6px}
+.rp table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rp th,.rp td{padding:5px 8px;border-bottom:1px solid #eceef1;text-align:right}
+.rp th:first-child,.rp td:first-child{text-align:left}
+.rp th{background:#f5f6f8;font-size:11px;color:#62666e;font-weight:700}
+.rp .tt td,.rp tfoot td{font-weight:800;border-top:1.5px solid #1d1f23}
+.rp td.mu{color:#9a9ea6;text-align:left}
+.rp .days td,.rp .days th{padding:3px 6px;font-size:11.5px}
+.rp .rnote{margin-top:16px;color:#62666e;font-size:11px}
+.rp .rnote p{margin:3px 0}
+body.repopen{overflow:hidden}
+@media (max-width:760px){.rp{padding:20px 16px}.rp .rk{grid-template-columns:1fr 1fr}.rp .days th:nth-child(4),.rp .days td:nth-child(4),.rp .days th:nth-child(5),.rp .days td:nth-child(5){display:none}.rpanel .rrow select{flex:1 1 100%}.rpanel .rrow .b{flex:1}}
+@media print{@page{size:A4;margin:12mm}html:has(body.repopen){height:auto!important;background:#fff!important}body.repopen{height:auto!important;overflow:visible!important}body.repopen>*:not(#rep){display:none!important}body.repopen #rep,body.repopen #rep *{visibility:visible!important}#rep{position:static;background:#fff;display:block}.rbar{display:none}.rscroll{overflow:visible;padding:0}.rp{box-shadow:none;max-width:none;padding:0;border-radius:0}.rp .days th,.rp .days td{display:table-cell!important}.rp .rk{grid-template-columns:repeat(4,1fr)!important}body.repopen{background:#fff!important}.rp tr{break-inside:avoid}.rp h2{break-after:avoid}}
+
 .g3{grid-template-columns:1fr 1fr}
 .heat{display:grid;grid-template-columns:26px repeat(12,1fr);gap:3px;align-items:center}
 .heat span{font-size:12px;color:var(--faint)}.heat .hx{text-align:left}
@@ -423,8 +461,8 @@ button,a,.nav,.tg,.mi{-webkit-tap-highlight-color:transparent;touch-action:manip
  .top h1{font-size:20px}
  .top .ic{width:40px;height:40px;border-radius:12px}
  .tmobile{display:none;grid-column:1/-1;margin:0;order:9}
- body[data-view=kitchen] .tmobile{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .tmobile .tg{justify-content:center;height:40px;border-radius:12px}
+ body[data-view=kitchen] .tmobile{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px}
+ .tmobile .tg{justify-content:center;height:40px;border-radius:12px;padding:0 6px;gap:6px;font-size:12.5px}
  .tmobile .tg .lb::after{content:""}
  .b:active,.nav:active,.tg:active,.tk:active,.ic:active,.segs button:active{transform:scale(.97)}
  .b,.nav,.tg,.ic,.tk{transition:transform .12s}
@@ -472,6 +510,7 @@ button,a,.nav,.tg,.mi{-webkit-tap-highlight-color:transparent;touch-action:manip
   <nav id="nav" role="tablist" style="display:grid;gap:2px"></nav>
   <div class="sfoot">
    <button class="tg" id="shop" aria-pressed="true"><i></i><span>Online-Bestellungen<small id="shops">Shop nimmt an</small></span></button>
+   <button class="tg" id="deliv" aria-pressed="true"><i></i><span>Lieferung<small id="delivs">Wird geliefert</small></span></button>
    <button class="tg busy" id="busy" aria-pressed="false"><i></i><span>Viel los<small>+15 Min Wartezeit</small></span></button>
   </div>
  </aside>
@@ -479,7 +518,7 @@ button,a,.nav,.tg,.mi{-webkit-tap-highlight-color:transparent;touch-action:manip
   <header class="top">
    <img class="tlogo" src="img/logo.png" alt="">
    <div class="tt"><h1 id="ptitle">Küche</h1><div class="sub" id="psub"></div></div>
-   <div class="tmobile"><button class="tg" data-tg="shop" aria-pressed="true"><i></i><span class="lb">Shop online</span></button><button class="tg busy" data-tg="busy" aria-pressed="false"><i></i><span class="lb">Viel los +15 Min</span></button></div>
+   <div class="tmobile"><button class="tg" data-tg="shop" aria-pressed="true"><i></i><span class="lb">Shop</span></button><button class="tg" data-tg="deliv" aria-pressed="true"><i></i><span class="lb">Lieferung</span></button><button class="tg busy" data-tg="busy" aria-pressed="false"><i></i><span class="lb">+15 Min</span></button></div>
    <div class="sum" id="sum"></div>
    <span class="clock" id="clock"></span>
    <button class="ic" id="themeb" title="Hell / Schwarz umschalten"></button>
@@ -558,6 +597,7 @@ const SIDES=[25,77,77,79];
 let snd=LS.get('roza-dash-sound')!=='0',sim=LS.get('roza-dash-sim')!=='0',view=SS.get('roza-dash-view')||'kitchen',col='neu',open=null,hfil='alle',hq='',etaPick={};
 const paused=()=>LS.get('roza-paused')==='1';
 const busy=()=>LS.get('roza-busy')==='1';
+const nodel=()=>LS.get('roza-nodel')==='1';
 const baseEta=()=>busy()?45:30;
 
 function makeOrder(src,ageMin,st){
@@ -565,7 +605,7 @@ function makeOrder(src,ageMin,st){
  for(let i=0;i<n;i++){const k=rnd(MAINS),d=MI[k];if(!d||SO.includes(k)||items.some(x=>x.name.startsWith(k+'. ')))continue;const q=Math.random()<.25?2:1;items.push({q,name:`${k}. ${full(d)}`,extra:k<30&&Math.random()<.6?rnd(EXTRA):'',sum:d.price*q})}
  if(!items.length){const d=MI[1];items.push({q:1,name:'1. '+d.name,extra:'',sum:d.price})}
  if(Math.random()<.55){const k=rnd(SIDES),d=MI[k];if(d){const q=1+Math.floor(Math.random()*2);items.push({q,name:`${k}. ${full(d)}`,extra:'',sum:d.price*q})}}
- const mode=Math.random()<.65?'del':'pick',[street,zone]=rnd(STREETS),sub=items.reduce((a,b)=>a+b.sum,0),fee=mode==='del'?300:0,t=Date.now()-ageMin*60000;
+ const mode=!nodel()&&Math.random()<.65?'del':'pick',[street,zone]=rnd(STREETS),sub=items.reduce((a,b)=>a+b.sum,0),fee=mode==='del'?300:0,t=Date.now()-ageMin*60000;
  const o={id:'o'+t+Math.floor(Math.random()*999),no:(src==='wa'?'W-':'R-')+(1000+Math.floor(Math.random()*9000)),t,src,mode,slot:'asap',name:rnd(NAMES),phone:'0151 '+(1000000+Math.floor(Math.random()*8999999)),street:mode==='del'?street:'',zone:mode==='del'?zone:'',items,sub,fee,total:sub+fee,pay:src==='wa'?rnd(['bar','karte']):rnd(['online','online','bar','karte']),note:Math.random()<.25?rnd(NOTES):'',st:st||'neu',visits:rnd([1,1,2,3,4,6,9,14])};
  if(o.st!=='neu'){o.acc=t+2*60000;o.eta=rnd([20,25,30,30,45])}
  if(o.st==='weg'||o.st==='fertig')o.ready=o.acc+(o.eta-rnd([2,4,6,-3]))*60000;
@@ -756,7 +796,7 @@ function renderStats(){
  const nm=n=>`${n}. ${MI[n]?full(MI[n]):''}`,ago=t=>{const x=Math.floor((Date.now()-t)/DAY);return x<1?'heute':x===1?'gestern':`vor ${x} Tagen`};
  const seg=[['1','Heute'],['7','7 Tage'],['30','30 Tage']].map(([k,l])=>`<button data-sp="${k}" aria-pressed="${sp===k}">${l}</button>`).join('');
  $('view').innerHTML=`<div class="page"><div class="wrap">
-  <div class="tools"><div class="segs">${seg}</div><span class="grow"></span><span class="demo">Beispieldaten für die Demo</span></div>
+  <div class="tools"><div class="segs">${seg}</div><span class="grow"></span><span class="demo">Beispieldaten für die Demo</span><button class="b sm" data-rx="open">Monatsbericht</button></div>
   <div class="k4">
    <div class="kc"><span>Umsatz</span><b>${eur(rev)}</b>${delta(rev,revB)}</div>
    <div class="kc"><span>Bestellungen</span><b>${A.length}</b>${delta(A.length,B.length)}</div>
@@ -784,8 +824,73 @@ function renderStats(){
    <div class="panel"><h3>Beste Kunden</h3><p class="ps">${d.lbl}, nach Umsatz · ${newC} neue von ${custs} Kunden</p><div class="lo cu">${best.map(c=>`<div><span>${esc(c.name)}<small>${c.n} Bestellungen · zuletzt ${ago(c.last)}</small></span><b>${eur(c.r)}</b></div>`).join('')||'<p class="emp">Noch keine Kunden.</p>'}</div></div>
    <div class="panel"><h3>Liefergebiete und Bezahlung</h3><p class="ps">Wohin geliefert wird und wie bezahlt wird</p>${hbars(zones)}<div class="pay">${[['Online',cnt(o=>o.pay==='online')],['Bar',cnt(o=>o.pay==='bar')],['Karte',cnt(o=>o.pay==='karte')]].map(([l,n])=>`<div><b>${pct(n)} %</b><span>${l}</span></div>`).join('')}</div></div>
   </div>
+  ${repPanel()}
  </div></div>`.replaceAll('$CMP',d.cmp);
 }
+/* Monatsbericht: Abrechnung pro Monat, PDF über Drucken, CSV für den Steuerberater */
+const MONN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const monthList=()=>{const d=new Date();return [0,1].map(k=>{const x=new Date(d.getFullYear(),d.getMonth()-k,1);return {y:x.getFullYear(),m:x.getMonth(),cur:k===0}})};
+let rpm=SS.get('roza-dash-rpm')||(()=>{const x=monthList()[1];return x.y+'-'+x.m})();
+const MAILCFG=()=>{try{return JSON.parse(LS.get('roza-dash-mail')||'null')||{on:false,day:1,to:''}}catch(e){return {on:false,day:1,to:''}}};
+function monthOrders(y,m){const s=new Date(y,m,1).getTime(),e=new Date(y,m+1,1).getTime(),cut=new Date().setHours(0,0,0,0);
+ return HIST.filter(o=>o.t<cut).concat(today().map(normO)).filter(o=>o.t>=s&&o.t<e&&!o.open).sort((a,b)=>a.t-b.t)}
+function splitO(o){let f=0,d=0;o.items.forEach(([n,q,su])=>{if(MI[n]&&MI[n].cat==='Getränke')d+=su;else f+=su});return {f,d,fee:Math.max(0,o.total-f-d)}}
+const net=(g,r)=>Math.round(g/(1+r/100));
+function monthSum(y,m){const L=monthOrders(y,m),ok=L.filter(o=>!o.rej),rej=L.filter(o=>o.rej);
+ const T={f:0,d:0,fee:0,tot:0},pay={bar:[0,0],karte:[0,0],online:[0,0]},src={app:[0,0],wa:[0,0]},days={};
+ ok.forEach((o,i)=>{const x=splitO(o);T.f+=x.f;T.d+=x.d;T.fee+=x.fee;T.tot+=o.total;pay[o.pay][0]++;pay[o.pay][1]+=o.total;src[o.src][0]++;src[o.src][1]+=o.total;
+  const k=new Date(o.t).getDate(),D=days[k]||(days[k]={n:0,f:0,d:0,fee:0,tot:0,bar:0});D.n++;D.f+=x.f;D.d+=x.d;D.fee+=x.fee;D.tot+=o.total;if(o.pay==='bar')D.bar+=o.total});
+ return {L,ok,rej,T,pay,src,days}}
+const ymd=t=>{const d=new Date(t);return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const dstr=t=>new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+const hmT=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+function orderNos(L){const c={};return L.map(o=>{const k=ymd(o.t);c[k]=(c[k]||0)+1;return (o.src==='wa'?'W':'R')+'-'+k+'-'+String(c[k]).padStart(3,'0')})}
+function reportHtml(y,m){const R=monthSum(y,m),T=R.T,cur=y===new Date().getFullYear()&&m===new Date().getMonth();
+ const nf=net(T.f,7),nd=net(T.d,19),c=v=>(v/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.');
+ const last=new Date(y,m+1,0).getDate(),rows=[];for(let k=1;k<=last;k++){const D=R.days[k];const t=new Date(y,m,k);if(t>new Date())break;rows.push(`<tr><td>${String(k).padStart(2,'0')}.${String(m+1).padStart(2,'0')}. ${WD[t.getDay()]}</td><td>${D?D.n:0}</td><td>${c(D?D.f:0)}</td><td>${c(D?D.d:0)}</td><td>${c(D?D.fee:0)}</td><td><b>${c(D?D.tot:0)}</b></td><td>${c(D?D.bar:0)}</td></tr>`)}
+ const pl={bar:'Bar bei Lieferung / Abholung',karte:'Karte bei Lieferung / Abholung',online:'Online bezahlt (Stripe)'};
+ return `<div class="rp">
+ <header><img src="img/logo.png" alt=""><div><h1>Monatsbericht ${MONN[m]} ${y}</h1><p>ROZA Imbiss · Hofheimer Str. 10 · 97437 Haßfurt</p><p>Zeitraum 01.${String(m+1).padStart(2,'0')}.${y} – ${cur?dstr(Date.now())+' (laufender Monat)':String(last).padStart(2,'0')+'.'+String(m+1).padStart(2,'0')+'.'+y} · erstellt am ${dstr(Date.now())}, ${hmT(Date.now())} Uhr</p></div></header>
+ <p class="rdemo">Demo mit Beispieldaten. Im echten System kommen die Zahlen aus der Datenbank.</p>
+ <div class="rk"><div><span>Bestellungen</span><b>${R.ok.length}</b></div><div><span>Umsatz brutto</span><b>${c(T.tot)} €</b></div><div><span>Ø Bestellwert</span><b>${c(R.ok.length?T.tot/R.ok.length:0)} €</b></div><div><span>Abgelehnt</span><b>${R.rej.length}</b></div></div>
+ <h2>Umsatz nach Steuersatz</h2>
+ <table><thead><tr><th>Art</th><th>Brutto</th><th>Netto</th><th>Umsatzsteuer</th></tr></thead><tbody>
+  <tr><td>Speisen (7 %)</td><td>${c(T.f)}</td><td>${c(nf)}</td><td>${c(T.f-nf)}</td></tr>
+  <tr><td>Getränke (19 %)</td><td>${c(T.d)}</td><td>${c(nd)}</td><td>${c(T.d-nd)}</td></tr>
+  <tr><td>Lieferkosten ¹</td><td>${c(T.fee)}</td><td colspan="2" class="mu">siehe Hinweis 1</td></tr>
+  <tr class="tt"><td>Gesamt</td><td>${c(T.tot)}</td><td></td><td></td></tr></tbody></table>
+ <h2>Nach Zahlungsart</h2>
+ <table><thead><tr><th>Zahlungsart</th><th>Anzahl</th><th>Brutto</th></tr></thead><tbody>${['bar','karte','online'].map(k=>`<tr><td>${pl[k]}</td><td>${R.pay[k][0]}</td><td>${c(R.pay[k][1])}</td></tr>`).join('')}</tbody></table>
+ <h2>Nach Bestellweg</h2>
+ <table><thead><tr><th>Kanal</th><th>Anzahl</th><th>Brutto</th></tr></thead><tbody><tr><td>Eigener Shop</td><td>${R.src.app[0]}</td><td>${c(R.src.app[1])}</td></tr><tr><td>WhatsApp</td><td>${R.src.wa[0]}</td><td>${c(R.src.wa[1])}</td></tr></tbody></table>
+ <h2>Tagesübersicht</h2>
+ <table class="days"><thead><tr><th>Tag</th><th>Best.</th><th>Speisen 7 %</th><th>Getränke 19 %</th><th>Lieferk.</th><th>Gesamt</th><th>davon bar</th></tr></thead><tbody>${rows.join('')}</tbody>
+  <tfoot><tr><td>Summe</td><td>${R.ok.length}</td><td>${c(T.f)}</td><td>${c(T.d)}</td><td>${c(T.fee)}</td><td>${c(T.tot)}</td><td>${c(R.pay.bar[1])}</td></tr></tfoot></table>
+ <div class="rnote"><p>Alle Beträge in Euro. Abgelehnte Bestellungen sind nicht im Umsatz enthalten. Einzelbestellungen stehen im CSV-Export.</p>
+ <p>¹ Lieferkosten: Den Steuersatz bitte mit dem Steuerberater festlegen.</p>
+ <p>Dieser Bericht ist eine Auswertung für die Buchhaltung. Er ersetzt weder Kassenbuch noch Buchführung. Barumsätze gehören zusätzlich in die Kasse bzw. das Kassenbuch.</p></div>
+ </div>`}
+function openReport(){const [y,m]=rpm.split('-').map(Number);let ov=$('rep');if(!ov){ov=document.createElement('div');ov.id='rep';document.body.append(ov)}
+ ov.innerHTML=`<div class="rbar"><b>Monatsbericht</b><span class="grow"></span><button class="b sm" data-rx="csv">CSV</button><button class="b sm pri" data-rx="print">Als PDF speichern</button><button class="b sm" data-rx="close" aria-label="Schließen">✕</button></div><div class="rscroll">${reportHtml(y,m)}</div>`;
+ ov.hidden=false;document.body.classList.add('repopen')}
+function csvExport(){const [y,m]=rpm.split('-').map(Number),L=monthOrders(y,m),no=orderNos(L),c=v=>(v/100).toFixed(2).replace('.',',');
+ const rows=[['Datum','Uhrzeit','Bestellnummer','Kanal','Art','Zahlung','Status','Speisen 7 % brutto','Getränke 19 % brutto','Lieferkosten brutto','Gesamt brutto']];
+ L.forEach((o,i)=>{const x=splitO(o);rows.push([dstr(o.t),hmT(o.t),no[i],o.src==='wa'?'WhatsApp':'Eigener Shop',o.mode==='del'?'Lieferung':'Abholung',{bar:'Bar',karte:'Karte',online:'Online'}[o.pay],o.rej?'Abgelehnt':'Abgeschlossen',c(x.f),c(x.d),c(x.fee),c(o.total)])});
+ const blob=new Blob(['﻿'+rows.map(r=>r.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=`ROZA-Bestellungen-${y}-${String(m+1).padStart(2,'0')}.csv`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function repPanel(){const ML=monthList(),C=MAILCFG();
+ return `<div class="panel rpanel"><h3>Monatsbericht für die Buchhaltung</h3><p class="ps">Umsatz nach Steuersatz, Zahlungsart und Tagen. Als PDF für dich, als CSV für den Steuerberater.</p>
+ <div class="rrow"><select class="in" id="rpm" aria-label="Monat">${ML.map(x=>`<option value="${x.y}-${x.m}" ${rpm===x.y+'-'+x.m?'selected':''}>${MONN[x.m]} ${x.y}${x.cur?' (bis heute)':''}</option>`).join('')}</select>
+ <button class="b pri" data-rx="open">Bericht ansehen</button><button class="b" data-rx="csv">CSV für Steuerberater</button></div>
+ <div class="rmail"><label class="rchk"><input type="checkbox" id="mailon" ${C.on?'checked':''}> Jeden Monat automatisch per E-Mail</label>
+ <label class="rday">am <select class="in" id="mailday">${[1,2,3,5,10].map(d=>`<option value="${d}" ${+C.day===d?'selected':''}>${d}.</option>`).join('')}</select> des Monats an</label>
+ <input class="in" id="mailto" type="email" placeholder="inhaber@beispiel.de" value="${esc(C.to||'')}" autocomplete="off"></div>
+ <p class="demo">Demo: Hier wird noch nichts verschickt. Im echten System kommt der Bericht des Vormonats automatisch als PDF an diese Adresse.</p></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(!b)return;const a=b.dataset.rx;
+ if(a==='open')openReport();else if(a==='csv')csvExport();else if(a==='print')window.print();else if(a==='close'){$('rep').hidden=true;document.body.classList.remove('repopen')}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='rpm'){rpm=t.value;SS.set('roza-dash-rpm',rpm)}
+ if(['mailon','mailday','mailto'].includes(t.id)){const C={on:$('mailon').checked,day:+$('mailday').value,to:$('mailto').value.trim()};LS.set('roza-dash-mail',JSON.stringify(C));
+  if(t.id==='mailon'||C.on)toast(C.on?(C.to?`Gespeichert: Bericht kommt am ${C.day}. jedes Monats an ${esc(C.to)} (Demo).`:'Bitte noch eine E-Mail-Adresse eintragen.'):'Automatischer Versand ist aus.')}});
 let tipEl=null;
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t||!$('view').contains(t)){if(tipEl)tipEl.hidden=true;return}
  if(!tipEl){tipEl=document.createElement('div');tipEl.className='tip';document.body.append(tipEl)}
@@ -811,6 +916,8 @@ function renderTop(){
  document.querySelectorAll('#shop,[data-tg=shop]').forEach(b=>{b.setAttribute('aria-pressed',!p);b.classList.toggle('off',p)});
  $('shops').textContent=p?'Pausiert':'Shop nimmt an';
  document.querySelectorAll('#busy,[data-tg=busy]').forEach(b=>b.setAttribute('aria-pressed',bz));
+ const nd=nodel();document.querySelectorAll('#deliv,[data-tg=deliv]').forEach(b=>{b.setAttribute('aria-pressed',!nd);b.classList.toggle('off',nd)});
+ $('delivs').textContent=nd?'Nur Abholung':'Wird geliefert';
  $('sound').setAttribute('aria-pressed',snd);$('sound').innerHTML=snd?IC.sound:IC.mute;
  $('snd2').textContent='Ton bei neuen Bestellungen: '+(snd?'an':'aus');
  $('sim').textContent='Bestellungen simulieren: '+(sim?'an':'aus');
@@ -864,7 +971,7 @@ function bon(o){
 
 let known=new Set(O.map(o=>o.id));
 function arrived(){const fresh=O.filter(o=>!known.has(o.id));fresh.forEach(o=>known.add(o.id));const nw=fresh.filter(o=>o.st==='neu');if(nw.length){chime();col='neu';nw.forEach(o=>toast(`Neue Bestellung ${esc(o.no)}, ${(CH[o.src]||CH.app).l}, ${eur(o.total)}`))}}
-addEventListener('storage',e=>{if(e.key===KEY){O=load();arrived();render()}if(['roza-paused','roza-busy'].includes(e.key))render();if(e.key==='roza-soldout'){renderNav();if(view==='menu')renderMenu()}});
+addEventListener('storage',e=>{if(e.key===KEY){O=load();arrived();render()}if(['roza-paused','roza-busy','roza-nodel'].includes(e.key))render();if(e.key==='roza-soldout'){renderNav();if(view==='menu')renderMenu()}});
 function simulate(){const o=makeOrder(rnd(['app','app','app','wa','wa']),0);O.push(o);store();arrived();render()}
 let simT=null;
 function schedule(){clearTimeout(simT);if(!sim)return;simT=setTimeout(()=>{if(!paused())simulate();schedule()},50000+Math.random()*40000)}
@@ -876,10 +983,12 @@ function tickTimers(){
 }
 
 function toggleShop(){const p=!paused();LS.set('roza-paused',p?'1':'0');render();toast(p?'Pause: Der Shop nimmt gerade keine Online-Bestellungen an.':'Online-Bestellungen sind wieder offen.')}
+function toggleDeliv(){const n=!nodel();LS.set('roza-nodel',n?'1':'0');render();toast(n?'Nur Abholung: Der Shop nimmt gerade keine Lieferungen an.':'Lieferung ist wieder möglich.')}
 function toggleBusy(){const b=!busy();LS.set('roza-busy',b?'1':'0');render();toast(b?'Viel los: neue Bestellungen bekommen 15 Minuten mehr. Der Shop zeigt das den Kunden.':'Normale Wartezeit ist wieder aktiv.')}
 $('app').addEventListener('click',e=>{
  if(e.target.closest('#shop,[data-tg=shop]'))toggleShop();
  if(e.target.closest('#busy,[data-tg=busy]'))toggleBusy();
+ if(e.target.closest('#deliv,[data-tg=deliv]'))toggleDeliv();
  if(e.target.closest('#sound,#snd2')){snd=!snd;LS.set('roza-dash-sound',snd?'1':'0');renderTop();if(snd)chime()}
  if(e.target.closest('#alert')){view='kitchen';col='neu';SS.set('roza-dash-view',view);render()}
  const tb=e.target.closest('.nav');if(tb){view=tb.dataset.view;SS.set('roza-dash-view',view);render()}
